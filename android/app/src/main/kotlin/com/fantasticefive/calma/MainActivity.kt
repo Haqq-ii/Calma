@@ -4,13 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.fantasticefive.calma.core.designsystem.CalmaTheme
-import androidx.compose.runtime.getValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.fantasticefive.calma.feature.baseline.data.BuildInfoRepository
-import com.fantasticefive.calma.feature.baseline.ui.BaselineScreen
-import com.fantasticefive.calma.feature.baseline.ui.BaselineViewModel
+import com.fantasticefive.calma.core.designsystem.CalmaTheme
+import com.fantasticefive.calma.feature.auth.data.AndroidDemoStore
+import com.fantasticefive.calma.feature.auth.data.DemoAuthRepository
+import com.fantasticefive.calma.feature.auth.ui.AuthViewModel
+import com.fantasticefive.calma.navigation.CalmaNavHost
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,9 +17,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CalmaTheme {
-                val model = viewModel { BaselineViewModel(BuildInfoRepository) }
-                val state by model.uiState.collectAsStateWithLifecycle()
-                BaselineScreen(state = state, onToggleInfo = model::toggleInfo)
+                val model = viewModel { AuthViewModel(DemoAuthRepository(AndroidDemoStore(applicationContext))) }
+                CalmaNavHost(model)
             }
         }
     }
