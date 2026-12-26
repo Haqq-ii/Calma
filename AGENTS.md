@@ -36,6 +36,6 @@
 ## Kolaborasi
 - Baca docs/DEVELOPMENT_HANDOFF.md dan docs/TEAM_WORKFLOW.md. Kebijakan Git dan pembagian tim di sini menggantikan contoh alur lama yang bertentangan dalam Kit.
 - Fantastice Five terdiri dari 4 Developer dan 1 QA/Software Tester. Developer bertanggung jawab atas implementasi dan unit test. QA menyiapkan skenario, memverifikasi hasil, dan melaporkan regresi. Pengembangan fitur paralel baru dimulai setelah Foundation berhasil dibangun, diuji, dan ditinjau bersama.
-- Verifikasi branch sebelum mengedit. Untuk Foundation, hanya bekerja di `feat/foundation`. Jika branch berbeda, hentikan dan laporkan kepada anggota. Koordinasikan perubahan lintas fitur.
+- Verifikasi branch sebelum mengedit. Branch aktif wajib sesuai dengan fase atau fitur yang telah disetujui pengguna. Jika branch berbeda, hentikan dan laporkan kepada anggota. Koordinasikan perubahan lintas fitur.
 - Agen dilarang melakukan commit, push, membuat pull request, merge, mengubah identitas Git author/committer, atau menambahkan AI sebagai co-author. Anggota tim menangani aktivitas Git tersebut secara manual setelah review. Biarkan perubahan agen tanpa staging untuk diperiksa tim.
 - Figma aktif Admin Android: https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=264-1586. 57 route domain; UI states tidak menjadi rute terpisah. Figma Specs v1.1 historis, kit v1.2 menang jika ada konflik.
