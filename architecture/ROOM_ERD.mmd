@@ -1,0 +1,22 @@
+erDiagram
+ DRAFT_ENTITY ||--o{ DRAFT_ITEM_ENTITY : contains
+ EDUCATION_ENTITY {
+  string contentId PK
+  string title
+  string category
+  string publicUrl
+  long cachedAt
+ }
+ DRAFT_ENTITY {
+  string draftId PK
+  string ownerKey
+  string type
+  blob encryptedPayload
+  long updatedAt
+ }
+ DRAFT_ITEM_ENTITY {
+  string itemId PK
+  string draftId FK
+  string key
+  blob encryptedValue
+ }

@@ -1,0 +1,70 @@
+{
+  "mode": "synthetic_demo",
+  "users": [
+    {
+      "alias": "Nara Demo",
+      "role": "student",
+      "email": "nara@example.invalid"
+    },
+    {
+      "alias": "Rani Demo",
+      "role": "psychologist",
+      "email": "rani@example.invalid"
+    }
+  ],
+  "checkins": [
+    {
+      "local_date": "2026-12-19",
+      "mood": 3,
+      "sleep_minutes": 420,
+      "stress": 3,
+      "energy": 3
+    },
+    {
+      "local_date": "2026-12-20",
+      "mood": 2,
+      "sleep_minutes": 360,
+      "stress": 4,
+      "energy": 2
+    },
+    {
+      "local_date": "2026-12-21",
+      "mood": 4,
+      "sleep_minutes": 450,
+      "stress": 2,
+      "energy": 4
+    },
+    {
+      "local_date": "2026-12-23",
+      "mood": 3,
+      "sleep_minutes": 420,
+      "stress": 3,
+      "energy": 3
+    },
+    {
+      "local_date": "2026-12-24",
+      "mood": 4,
+      "sleep_minutes": 480,
+      "stress": 2,
+      "energy": 4
+    }
+  ],
+  "diary": {
+    "text": "Catatan simulasi untuk demonstrasi aplikasi, bukan kondisi seseorang."
+  },
+  "scenario": {
+    "srq_fixture": "SRQ-20-6",
+    "case_status": "requested",
+    "assessment_facts": {
+      "anxiety_need": "present",
+      "perceived_stress_need": "present",
+      "depression_need": "unknown",
+      "insomnia_need": "absent"
+    },
+    "expected_demo_suggestions": [
+      "GAD-7",
+      "PSS-10"
+    ]
+  },
+  "notice": "Use in isolated dev environment only. No real person or clinical claim. Missing 22 Dec intentionally."
+}

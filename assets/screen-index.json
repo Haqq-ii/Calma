@@ -1,0 +1,2096 @@
+[
+  {
+    "aud": "Mahasiswa Android",
+    "id": "182:5490",
+    "page": "Mahasiswa · Ocean Mist",
+    "groups": [
+      {
+        "name": "01 · Brand, Filosofi & Design System",
+        "id": "182:5491",
+        "frames": [
+          {
+            "id": "182:5492",
+            "name": "Calma • Filosofi nama, logo & LUMI",
+            "width": 1800,
+            "height": 1675
+          },
+          {
+            "id": "182:5546",
+            "name": "Calma • Design system",
+            "width": 1380,
+            "height": 1210
+          },
+          {
+            "id": "182:5598",
+            "name": "Calma • Iconography & system symbols",
+            "width": 1380,
+            "height": 715
+          },
+          {
+            "id": "182:8671",
+            "name": "Acuan penskoran · 5 instrumen aktif",
+            "width": 900,
+            "height": 774
+          }
+        ]
+      },
+      {
+        "name": "16 · Poster expo — draft",
+        "id": "182:5721",
+        "frames": [
+          {
+            "id": "182:5722",
+            "name": "Draft Poster",
+            "width": 1190,
+            "height": 1684
+          }
+        ]
+      },
+      {
+        "name": "02 · Akses & onboarding",
+        "id": "182:5880",
+        "frames": [
+          {
+            "id": "182:5882",
+            "name": "M05 · Splash",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:5894",
+            "name": "M06.1 · Gentle Welcome / Kenali diri",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:5909",
+            "name": "M07 · Masuk",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:5926",
+            "name": "M08 · Daftar",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:5944",
+            "name": "M09 · Privasi & persetujuan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:5966",
+            "name": "M10 · Reset kata sandi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "220:11717",
+            "name": "M06.2 · Gentle Welcome / Dukungan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "220:11732",
+            "name": "M06.3 · Gentle Welcome / Privasi",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "03 · Home & perkembangan",
+        "id": "182:5980",
+        "frames": [
+          {
+            "id": "182:5982",
+            "name": "M01 · Home",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6090",
+            "name": "M04 · Home / LUMI disentuh",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6198",
+            "name": "M01c · Home / Belum ada catatan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6307",
+            "name": "M01d · Home / Hari terasa berat",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6415",
+            "name": "M11 · Daily Check-in / Mood",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6451",
+            "name": "M15 · Perkembangan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6536",
+            "name": "M15b · Perkembangan / 30 hari",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6624",
+            "name": "M16 · Riwayat check-in",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6649",
+            "name": "M17 · Detail check-in",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "04 · Daily Check-in",
+        "id": "182:6672",
+        "frames": [
+          {
+            "id": "182:6674",
+            "name": "M11.1 · Mood dipilih / Sangat berat",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6710",
+            "name": "M12.0 · Tidur / Sangat berat",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6735",
+            "name": "M13.0 · Stres / Sangat berat",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6768",
+            "name": "M14.0 · Check-in tersimpan / Sangat berat",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6797",
+            "name": "M01.0 · Adaptive Home / Sangat berat",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6906",
+            "name": "M11.2 · Mood dipilih / Kurang baik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6942",
+            "name": "M12.1 · Tidur / Kurang baik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:6967",
+            "name": "M13.1 · Stres / Kurang baik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7000",
+            "name": "M14.1 · Check-in tersimpan / Kurang baik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7029",
+            "name": "M01.1 · Adaptive Home / Kurang baik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7138",
+            "name": "M11.3 · Mood dipilih / Biasa saja",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7174",
+            "name": "M12.2 · Tidur / Biasa saja",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7199",
+            "name": "M13.2 · Stres / Biasa saja",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7232",
+            "name": "M14.2 · Check-in tersimpan / Biasa saja",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7261",
+            "name": "M01.2 · Adaptive Home / Biasa saja",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7370",
+            "name": "M11.4 · Mood dipilih / Baik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7406",
+            "name": "M12 · Daily Check-in / Tidur",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7431",
+            "name": "M13 · Daily Check-in / Stres",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7464",
+            "name": "M14 · Check-in tersimpan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7493",
+            "name": "M01b · Home / Check-in selesai",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7601",
+            "name": "M11.5 · Mood dipilih / Sangat baik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7637",
+            "name": "M12.4 · Tidur / Sangat baik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7662",
+            "name": "M13.4 · Stres / Sangat baik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7695",
+            "name": "M14.4 · Check-in tersimpan / Sangat baik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7724",
+            "name": "M01.4 · Adaptive Home / Sangat baik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "194:6668",
+            "name": "M13.0b · Aktivitas harian",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "194:6794",
+            "name": "M13.1b · Aktivitas harian",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "194:6920",
+            "name": "M13.2b · Aktivitas harian",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "194:7046",
+            "name": "M13.3b · Aktivitas harian",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "194:7172",
+            "name": "M13.4b · Aktivitas harian",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "05 · Diary",
+        "id": "182:7833",
+        "frames": [
+          {
+            "id": "182:7835",
+            "name": "M18 · Diary pribadi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7864",
+            "name": "M19 · Tulis Diary",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7883",
+            "name": "M20 · Detail Diary",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "06 · Mind — skrining umum & keselamatan",
+        "id": "182:7899",
+        "frames": [
+          {
+            "id": "182:7901",
+            "name": "M02 · Mind",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:7977",
+            "name": "M21 · Riwayat pemeriksaan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8020",
+            "name": "M22 · Bantuan segera",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8037",
+            "name": "M · SRQ-20 / Pengantar",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8103",
+            "name": "M · SRQ-20 / Hasil",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "190:6852",
+            "name": "M · SRQ-20 / Respons 1–4",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "190:6892",
+            "name": "M · SRQ-20 / Respons 5–8",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "190:6932",
+            "name": "M · SRQ-20 / Respons 9–12",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "190:6972",
+            "name": "M · SRQ-20 / Respons 13–16",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "190:7012",
+            "name": "M · SRQ-20 / Respons 17–20",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "09 · Space — edukasi opsional",
+        "id": "182:8698",
+        "frames": [
+          {
+            "id": "182:8700",
+            "name": "M03 · Space",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:6426",
+            "name": "M59 · Perpustakaan edukasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:6466",
+            "name": "M60 · Edukasi / Audio relaksasi",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "10 · LUMI — pendamping AI",
+        "id": "182:8785",
+        "frames": [
+          {
+            "id": "182:8787",
+            "name": "M23 · LUMI / Pengenalan AI",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8809",
+            "name": "M24 · LUMI / Percakapan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8845",
+            "name": "M25 · LUMI / Respons",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8866",
+            "name": "M26 · Riwayat LUMI",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8887",
+            "name": "M24b · LUMI / Pilih konteks",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8918",
+            "name": "M24c · LUMI / Pratinjau konteks",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8934",
+            "name": "M24d · LUMI / Refleksi dengan konteks",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8964",
+            "name": "M24c.0 · LUMI / Pratinjau hasil skrining",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8980",
+            "name": "M24d.0 · LUMI / Konteks hasil",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9010",
+            "name": "M24c.1 · LUMI / Pratinjau Daily Check-in",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9026",
+            "name": "M24d.1 · LUMI / Konteks harian",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9056",
+            "name": "M24c · LUMI / Pratinjau 3 konteks",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9076",
+            "name": "M24d · LUMI / Tiga konteks disetujui",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9106",
+            "name": "M25b · LUMI / Ingin didengar",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "11 · Calma Community",
+        "id": "182:9127",
+        "frames": [
+          {
+            "id": "182:9129",
+            "name": "M27 · Calma Community",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9160",
+            "name": "M28 · Aturan komunitas",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9176",
+            "name": "M29 · Feed komunitas",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9211",
+            "name": "M30 · Buat postingan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9229",
+            "name": "M31 · Diskusi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9255",
+            "name": "M32 · Laporkan konten",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9271",
+            "name": "M29 · Kesepian & pertemanan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9306",
+            "name": "M31 · Diskusi / Kesepian & pertemanan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9332",
+            "name": "M29 · Istirahat & keseimbangan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9367",
+            "name": "M31 · Diskusi / Istirahat & keseimbangan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9393",
+            "name": "M30b · Postingan dikirim",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9407",
+            "name": "M32b · Laporan dikirim",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9422",
+            "name": "M31b · Diskusi / Post kedua Akademik",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9448",
+            "name": "M31b · Diskusi / Post kedua Pertemanan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9474",
+            "name": "M31b · Diskusi / Post kedua Istirahat",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "12 · Calma Care — konsultasi",
+        "id": "182:9500",
+        "frames": [
+          {
+            "id": "182:9502",
+            "name": "M33 · Calma Care",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9530",
+            "name": "M34 · Profil psikolog",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9558",
+            "name": "M35 · Ajukan konsultasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9580",
+            "name": "M36 · Izin berbagi data",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9603",
+            "name": "M37 · Permintaan dikirim",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9620",
+            "name": "M38 · Konsultasi saya",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9640",
+            "name": "M34b · Profil psikolog B",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9668",
+            "name": "M35b · Konsultasi / Psikolog B",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9690",
+            "name": "M39 · Detail konsultasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9711",
+            "name": "M39 · Konsultasi / Terkonfirmasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9725",
+            "name": "M39 · Konsultasi / Tawaran jadwal",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9739",
+            "name": "M39 · Konsultasi / Dibatalkan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9753",
+            "name": "M39 · Konsultasi / Selesai",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9781",
+            "name": "M36 · Izin berbagi data / Skrining",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9805",
+            "name": "M36 · Izin berbagi data / Check-in",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9829",
+            "name": "M36 · Izin berbagi data / Skrining + check-in",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9954",
+            "name": "M35 · Online / Selasa 22 Des",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:9976",
+            "name": "M35 · Tatap muka / Selasa 22 Des",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "14 · Profil, privasi & pengaturan",
+        "id": "182:9998",
+        "frames": [
+          {
+            "id": "182:10000",
+            "name": "M42 · Profil",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10033",
+            "name": "M43 · Edit profil",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10049",
+            "name": "M44 · Privasi & izin",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10078",
+            "name": "M45 · Pengaturan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10101",
+            "name": "M46 · Notifikasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10126",
+            "name": "M44b · Kelola izin psikolog",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10155",
+            "name": "M44d · Konfirmasi cabut izin",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10169",
+            "name": "M44c · Izin dicabut",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10198",
+            "name": "M45 · Personalisasi Home / Nonaktif",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10222",
+            "name": "M45c · Pengingat / Pilih waktu",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10238",
+            "name": "M45 · Pengingat / 08.00",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10260",
+            "name": "M45 · Pengingat / 12.00",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:10282",
+            "name": "M45b · Pengaturan / Pengingat nonaktif",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "15 · Komponen & kontrol interaktif",
+        "id": "182:10303",
+        "frames": []
+      },
+      {
+        "name": "13 · Care Plan — rekomendasi & evaluasi",
+        "id": "187:5945",
+        "frames": [
+          {
+            "id": "187:6106",
+            "name": "M51 · Care / Rencana pendampingan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:6146",
+            "name": "M52 · Edukasi / Mengelola tekanan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:6186",
+            "name": "M53 · Care / Latihan audio",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:6226",
+            "name": "M54 · Care / Video edukasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:6266",
+            "name": "M55 · Aktivitas ditandai selesai",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:6306",
+            "name": "M56 · Care / Evaluasi lanjutan",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "07 · Mind — penugasan & peninjauan",
+        "id": "190:6809",
+        "frames": [
+          {
+            "id": "187:5946",
+            "name": "M47 · Mind / Pemeriksaan ditugaskan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:5986",
+            "name": "M48 · Dasar rekomendasi pemeriksaan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "195:6795",
+            "name": "M47b · Pemeriksaan ditugaskan / Tidur & stres",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:6026",
+            "name": "M49 · Setelah pemeriksaan / Peninjauan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:6346",
+            "name": "M57 · Izin hasil pemeriksaan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:6386",
+            "name": "M58 · Pemeriksaan dikirim untuk peninjauan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "187:6066",
+            "name": "M50 · Mind / Hasil ditinjau psikolog",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "208:6362",
+            "name": "M49 · Setelah pemeriksaan / Peninjauan / Tidur & stres",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "208:6381",
+            "name": "M57 · Izin hasil pemeriksaan / Tidur & stres",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "208:6401",
+            "name": "M58 · Pemeriksaan dikirim untuk peninjauan / Tidur & stres",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "208:6417",
+            "name": "M50 · Mind / Hasil ditinjau psikolog / Tidur & stres",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "08 · Mind — pemeriksaan terarah",
+        "id": "191:6415",
+        "frames": [
+          {
+            "id": "191:6436",
+            "name": "M · PHQ-9 / Respons 1–4",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "191:6476",
+            "name": "M · PHQ-9 / Respons 5–8",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "191:6516",
+            "name": "M · PHQ-9 / Respons 9–9",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "191:6758",
+            "name": "M · GAD-7 / Respons 1–4",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "191:6798",
+            "name": "M · GAD-7 / Respons 5–7",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "191:7003",
+            "name": "M · PSS-10 / Respons 1–4",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "191:7043",
+            "name": "M · PSS-10 / Respons 5–8",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "191:7083",
+            "name": "M · PSS-10 / Respons 9–10",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "191:7372",
+            "name": "M · ISI / Respons 1–4",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "191:7412",
+            "name": "M · ISI / Respons 5–7",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8137",
+            "name": "M · PHQ-9 / Pengantar",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8209",
+            "name": "M · PHQ-9 / Hasil",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8249",
+            "name": "M · GAD-7 / Pengantar",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8316",
+            "name": "M · GAD-7 / Hasil",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8354",
+            "name": "M · PSS-10 / Pengantar",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8424",
+            "name": "M · PSS-10 / Hasil",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8461",
+            "name": "M · ISI / Pengantar",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "182:8531",
+            "name": "M · ISI / Hasil",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "17 · Status sistem — kosong, memuat, gagal",
+        "id": "223:11780",
+        "frames": [
+          {
+            "id": "223:11781",
+            "name": "M61 · Diary / Kosong",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "223:11852",
+            "name": "M62 · LUMI / Memuat",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "223:11923",
+            "name": "M63 · Daily Check-in / Gagal menyimpan",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "Profil · Foto profil (PAB)",
+        "id": "245:11882",
+        "frames": [
+          {
+            "id": "245:11883",
+            "name": "M43a · Sumber foto",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "245:11920",
+            "name": "M43b · Izin kamera",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "245:11955",
+            "name": "M43c · Ambil foto",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "245:11990",
+            "name": "M43d · Pratinjau foto",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "245:12029",
+            "name": "M43e · Izin ditolak",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "245:12064",
+            "name": "M43f · Foto tersimpan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "245:12100",
+            "name": "M43g · Hapus foto",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      }
+    ],
+    "loose": []
+  },
+  {
+    "aud": "Psikolog Android",
+    "id": "43:3",
+    "page": "Psikolog · Android",
+    "groups": [
+      {
+        "name": "01 · Akses profesional",
+        "id": "150:7904",
+        "frames": [
+          {
+            "id": "52:235",
+            "name": "P05 · Masuk psikolog",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:261",
+            "name": "P06 · Verifikasi profesional",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:287",
+            "name": "P07 · Verifikasi ditinjau",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "02 · Dashboard & daftar pasien",
+        "id": "150:7906",
+        "frames": [
+          {
+            "id": "52:2",
+            "name": "P01 · Dashboard",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:67",
+            "name": "P02 · Pasien",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:299",
+            "name": "P08 · Antrean peninjauan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:326",
+            "name": "P09 · Pasien aktif",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:679",
+            "name": "P21 · Rekap pasien",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "03 · Detail pasien & hak akses",
+        "id": "150:7908",
+        "frames": [
+          {
+            "id": "52:117",
+            "name": "P03 · Detail pasien / Ringkasan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "131:1061",
+            "name": "P03b · Kirana L. / Ringkasan terbatas",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:347",
+            "name": "P10 · Akses data terbatas",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:525",
+            "name": "P15 · Izin dan akses pasien",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:419",
+            "name": "P13 · Detail pasien / Monitoring",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:492",
+            "name": "P14 · Detail pasien / Klinis",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "04 · Skrining — detail hasil",
+        "id": "150:7910",
+        "frames": [
+          {
+            "id": "52:364",
+            "name": "P11 · Detail pasien / Skrining",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:398",
+            "name": "P12 · Detail hasil skrining",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "131:929",
+            "name": "P12 · Detail hasil / GAD-7",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "131:973",
+            "name": "P12 · Detail hasil / ISI",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "131:1017",
+            "name": "P12 · Detail hasil / SRQ-20",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "166:1115",
+            "name": "P12 · Detail hasil / PSS-10",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "05 · Asesmen, Diagnosis & Care Plan",
+        "id": "150:7912",
+        "frames": [
+          {
+            "id": "52:561",
+            "name": "P16 · Asesmen klinis",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:586",
+            "name": "P17 · Penetapan diagnosis",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:613",
+            "name": "P18 · Multi-diagnosis",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:640",
+            "name": "P19 · Rencana tindak lanjut",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "135:5802",
+            "name": "P19b · Care plan / Draft tersimpan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "135:5851",
+            "name": "P19c · Care plan / Dirilis",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:665",
+            "name": "P20 · Dokumentasi tersimpan",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "06 · Jadwal & Konsultasi",
+        "id": "150:7914",
+        "frames": [
+          {
+            "id": "52:159",
+            "name": "P04 · Jadwal",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:728",
+            "name": "P22 · Permintaan konsultasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "131:1111",
+            "name": "P22b · Damar N. / Izin akses",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:756",
+            "name": "P23 · Konsultasi terkonfirmasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:770",
+            "name": "P24 · Detail konsultasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:794",
+            "name": "P25 · Ubah jadwal",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:817",
+            "name": "P26 · Ketersediaan",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "07 · Profil & Preferensi",
+        "id": "150:7916",
+        "frames": [
+          {
+            "id": "52:842",
+            "name": "P27 · Profil psikolog",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:872",
+            "name": "P28 · Edit profil profesional",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:895",
+            "name": "P29 · Pengaturan data",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "52:917",
+            "name": "P30 · Notifikasi",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "08 · Asesmen terarah & Knowledge Base",
+        "id": "188:5725",
+        "frames": [
+          {
+            "id": "188:5726",
+            "name": "P31 · Rekomendasi pemeriksaan / Forward Chaining",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:5774",
+            "name": "P32 · Penugasan pemeriksaan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:5822",
+            "name": "P33 · Pemeriksaan ditugaskan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:5870",
+            "name": "P34 · Evaluasi lanjutan hasil",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:5918",
+            "name": "P35 · Care Plan / Pilih materi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:5966",
+            "name": "P36 · Knowledge Base",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:6014",
+            "name": "P37 · Detail aturan SPKK",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:6062",
+            "name": "P38 · Kelola aturan / Draft",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:6110",
+            "name": "P39 · Pengujian aturan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:6158",
+            "name": "P40 · Ajukan validasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:6206",
+            "name": "P41 · Konten edukasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:6254",
+            "name": "P42 · Kelola konten",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:6302",
+            "name": "P43 · Konten disimpan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:6350",
+            "name": "P44 · Referensi instrumen",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "188:6398",
+            "name": "P45 · Care Plan dirilis",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      },
+      {
+        "name": "09 · Status sistem — kosong, memuat, gagal",
+        "id": "223:17233",
+        "frames": [
+          {
+            "id": "223:17234",
+            "name": "P46 · Antrean / Kosong",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "223:17293",
+            "name": "P47 · Antrean / Memuat",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "223:17352",
+            "name": "P48 · Care Plan / Gagal menyimpan",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      }
+    ],
+    "loose": []
+  },
+  {
+    "aud": "Psikolog Desktop",
+    "id": "71:929",
+    "page": "Psikolog — Desktop",
+    "groups": [
+      {
+        "name": "09 · Komponen desktop",
+        "id": "150:2029",
+        "frames": []
+      },
+      {
+        "name": "01 · Akses profesional",
+        "id": "150:2030",
+        "frames": [
+          {
+            "id": "78:1847",
+            "name": "D20 · Masuk psikolog",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "78:1883",
+            "name": "D21 · Verifikasi profesional",
+            "width": 1440,
+            "height": 1000
+          }
+        ]
+      },
+      {
+        "name": "02 · Dashboard & pasien",
+        "id": "150:2032",
+        "frames": [
+          {
+            "id": "74:95",
+            "name": "D01 · Dashboard",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "74:273",
+            "name": "D02 · Pasien",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "78:1372",
+            "name": "D16 · Rekap pasien",
+            "width": 1440,
+            "height": 1000
+          }
+        ]
+      },
+      {
+        "name": "03 · Detail pasien & kontrol akses",
+        "id": "150:2034",
+        "frames": [
+          {
+            "id": "74:481",
+            "name": "D03 · Detail pasien / Ringkasan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "74:813",
+            "name": "D05 · Detail pasien / Monitoring",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "74:990",
+            "name": "D06 · Detail pasien / Klinis",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "76:524",
+            "name": "D07 · Izin dan akses pasien",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "78:1754",
+            "name": "D19 · Akses data terbatas",
+            "width": 1440,
+            "height": 1000
+          }
+        ]
+      },
+      {
+        "name": "04 · Riwayat dan hasil skrining",
+        "id": "150:2036",
+        "frames": [
+          {
+            "id": "74:646",
+            "name": "D04 · Detail pasien / Skrining",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "76:651",
+            "name": "D08 · Detail hasil skrining",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "131:2611",
+            "name": "D08 · Detail hasil / GAD-7",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "131:2728",
+            "name": "D08 · Detail hasil / ISI",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "131:2845",
+            "name": "D08 · Detail hasil / SRQ-20",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "166:3193",
+            "name": "D08 · Detail hasil / PSS-10",
+            "width": 1440,
+            "height": 1000
+          }
+        ]
+      },
+      {
+        "name": "05 · Asesmen, Diagnosis & Care Plan",
+        "id": "150:2038",
+        "frames": [
+          {
+            "id": "76:767",
+            "name": "D09 · Asesmen klinis",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "76:896",
+            "name": "D10 · Diagnosis klinis",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "131:2962",
+            "name": "D10b · Diagnosis / Penyerta tambahan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "76:1012",
+            "name": "D11 · Rencana tindak lanjut",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "131:3079",
+            "name": "D11b · Care plan / Draft tersimpan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "131:3203",
+            "name": "D11c · Care plan / Dirilis",
+            "width": 1440,
+            "height": 1000
+          }
+        ]
+      },
+      {
+        "name": "06 · Jadwal & Konsultasi",
+        "id": "150:2040",
+        "frames": [
+          {
+            "id": "76:1136",
+            "name": "D12 · Jadwal",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "78:950",
+            "name": "D13 · Permintaan konsultasi",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "78:1064",
+            "name": "D14 · Detail konsultasi",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "131:3331",
+            "name": "D13b · Konsultasi / Terkonfirmasi",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "131:3445",
+            "name": "D13c · Konsultasi / Tawaran jadwal lain",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "78:1188",
+            "name": "D15 · Ketersediaan",
+            "width": 1440,
+            "height": 1000
+          }
+        ]
+      },
+      {
+        "name": "07 · Profil & Notifikasi",
+        "id": "150:2042",
+        "frames": [
+          {
+            "id": "78:1634",
+            "name": "D18 · Profil profesional",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "78:1533",
+            "name": "D17 · Notifikasi",
+            "width": 1440,
+            "height": 1000
+          }
+        ]
+      },
+      {
+        "name": "08 · Alur rekomendasi & Knowledge Base",
+        "id": "188:6694",
+        "frames": [
+          {
+            "id": "188:6695",
+            "name": "D22 · Rekomendasi SPKK",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:6827",
+            "name": "D23 · Penugasan pemeriksaan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:6959",
+            "name": "D24 · Penugasan terkirim",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:7091",
+            "name": "D25 · Evaluasi hasil",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:7223",
+            "name": "D26 · Care Plan / Materi",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:7355",
+            "name": "D27 · Care Plan dirilis",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:7487",
+            "name": "D28 · Knowledge Base",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:7619",
+            "name": "D29 · Detail aturan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:7751",
+            "name": "D30 · Editor aturan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:7883",
+            "name": "D31 · Uji aturan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:8015",
+            "name": "D32 · Pengajuan validasi",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:8147",
+            "name": "D33 · Konten edukasi",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:8279",
+            "name": "D34 · Editor konten",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:8411",
+            "name": "D35 · Konten tersimpan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "188:8543",
+            "name": "D36 · Referensi",
+            "width": 1440,
+            "height": 1000
+          }
+        ]
+      },
+      {
+        "name": "10 · Status sistem — kosong, memuat, gagal",
+        "id": "223:15158",
+        "frames": [
+          {
+            "id": "223:15159",
+            "name": "D37 · Antrean / Kosong",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "223:15348",
+            "name": "D38 · Antrean / Memuat",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "223:15537",
+            "name": "D39 · Care Plan / Gagal menyimpan",
+            "width": 1440,
+            "height": 1000
+          }
+        ]
+      }
+    ],
+    "loose": []
+  },
+  {
+    "aud": "Administrator desktop",
+    "id": "244:5136",
+    "page": "Administrator — Desktop",
+    "groups": [
+      {
+        "name": "Ruang kerja administrator",
+        "id": "244:5136",
+        "frames": [
+          {
+            "id": "244:5137",
+            "name": "A01 · Ringkasan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "244:5209",
+            "name": "A02 · Pengguna",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "244:5287",
+            "name": "A03 · Detail akun",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "244:5343",
+            "name": "A04 · Verifikasi psikolog",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "244:5408",
+            "name": "A05 · Tinjau verifikasi",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "244:5468",
+            "name": "A06 · Moderasi komunitas",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "244:5536",
+            "name": "A07 · Tinjau laporan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "244:5591",
+            "name": "A08 · Audit aktivitas",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "244:5656",
+            "name": "A09 · Pengaturan layanan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "244:5707",
+            "name": "A10 · Konfirmasi tindakan",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "244:5753",
+            "name": "A11 · Akses dibatasi",
+            "width": 1440,
+            "height": 1000
+          },
+          {
+            "id": "244:5797",
+            "name": "A12 · Masuk administrator",
+            "width": 1440,
+            "height": 1000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "aud": "Administrator Android",
+    "id": "264:1586",
+    "page": "Administrator · Android",
+    "groups": [
+      {
+        "name": "Operasional & status",
+        "id": "264:1586",
+        "frames": [
+          {
+            "id": "264:1637",
+            "name": "AM01 · Dashboard",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:1679",
+            "name": "AM02 · Pengguna",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:1720",
+            "name": "AM03 · Detail akun",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:1752",
+            "name": "AM04 · Kelola",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:1792",
+            "name": "AM05 · Verifikasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:1826",
+            "name": "AM06 · Tinjau verifikasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:1861",
+            "name": "AM07 · Moderasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:1895",
+            "name": "AM08 · Tinjau laporan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:1930",
+            "name": "AM09 · Audit",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:1966",
+            "name": "AM10 · Pengaturan",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:2001",
+            "name": "AM11 · Akses terbatas",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:2030",
+            "name": "AM12 · Konfirmasi",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:2065",
+            "name": "AM13 · Memuat",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:2098",
+            "name": "AM14 · Kosong",
+            "width": 390,
+            "height": 844
+          },
+          {
+            "id": "264:2127",
+            "name": "AM15 · Gagal",
+            "width": 390,
+            "height": 844
+          }
+        ]
+      }
+    ]
+  }
+]

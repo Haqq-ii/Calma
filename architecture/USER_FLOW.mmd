@@ -1,0 +1,24 @@
+flowchart TD
+ A[Mahasiswa login dan consent] --> B[Home / Mind / Space]
+ B --> C[SRQ-20 umum]
+ B --> D[Ajukan konsultasi langsung]
+ C --> E[Hasil skrining bukan diagnosis]
+ E --> D
+ D --> F[Psikolog review dan asesmen]
+ F --> G[SPKK rekomendasi alat]
+ G --> H{Psikolog setujui?}
+ H -->|Ya| I[Assignment spesifik]
+ H -->|Tidak| J[Catat alasan / evaluasi]
+ I --> K[Mahasiswa isi instrumen]
+ K --> L[Review hasil psikolog]
+ L --> M[Evaluasi dan Care Plan rilis]
+ C -. safety .-> S[Bantuan Segera]
+ K -. safety .-> S
+ B -. safety .-> S
+ B --> N[Daily Check-in / Diary / LUMI]
+
+ B --> PR[Profil] --> PH[Foto opsional]
+ PH --> PC[Kamera dengan izin / Photo Picker]
+ PC --> PP[Pratinjau / simpan / batal]
+ ADM[Administrator Android login terotorisasi] --> AU[Akun / verifikasi / audit / pengaturan]
+ ADM --> MOD[Moderasi jika izin terpisah]

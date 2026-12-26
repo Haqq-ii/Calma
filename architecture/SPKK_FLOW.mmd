@@ -1,0 +1,10 @@
+flowchart LR
+ A[Asesmen psikolog + data berizin] --> B[Working memory]
+ B --> C{Safety signal?}
+ C -->|Ya| S[Bantuan Segera dan review]
+ C -->|Tidak| D[Match aturan aktif]
+ D --> E[Fire prioritas + dedup]
+ E --> F[Explanation trace]
+ F --> G{Psikolog menyetujui?}
+ G -->|Ya| H[Assignment versi sah]
+ G -->|Tidak| I[Catat alasan]

@@ -1,0 +1,1213 @@
+{
+  "purpose": "Mechanical test fixtures, not clinical validation",
+  "scoring": [
+    {
+      "id": "SRQ-20-0",
+      "instrument": "SRQ-20",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 0,
+        "label": "Di bawah ambang penapisan ILP",
+        "safety": false
+      }
+    },
+    {
+      "id": "SRQ-20-5",
+      "instrument": "SRQ-20",
+      "answers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 5,
+        "label": "Di bawah ambang penapisan ILP",
+        "safety": false
+      }
+    },
+    {
+      "id": "SRQ-20-6",
+      "instrument": "SRQ-20",
+      "answers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 6,
+        "label": "Indikasi evaluasi lebih lanjut",
+        "safety": false
+      }
+    },
+    {
+      "id": "SRQ-20-20",
+      "instrument": "SRQ-20",
+      "answers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 20,
+        "label": "Indikasi evaluasi lebih lanjut",
+        "safety": true
+      }
+    },
+    {
+      "id": "SRQ-20-missing",
+      "instrument": "SRQ-20",
+      "answers": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "incomplete",
+        "score": null
+      }
+    },
+    {
+      "id": "SRQ-20-invalid",
+      "instrument": "SRQ-20",
+      "answers": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "invalid",
+        "score": null
+      }
+    },
+    {
+      "id": "SRQ-20-safety-low-total",
+      "instrument": "SRQ-20",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 1,
+        "safety": true
+      }
+    },
+    {
+      "id": "SRQ-20-safety-incomplete",
+      "instrument": "SRQ-20",
+      "answers": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "incomplete",
+        "score": null,
+        "safety": true
+      }
+    },
+    {
+      "id": "PHQ-9-0",
+      "instrument": "PHQ-9",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 0,
+        "label": "Minimal",
+        "safety": false
+      }
+    },
+    {
+      "id": "PHQ-9-4",
+      "instrument": "PHQ-9",
+      "answers": [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 4,
+        "label": "Minimal",
+        "safety": false
+      }
+    },
+    {
+      "id": "PHQ-9-5",
+      "instrument": "PHQ-9",
+      "answers": [
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 5,
+        "label": "Ringan",
+        "safety": false
+      }
+    },
+    {
+      "id": "PHQ-9-9",
+      "instrument": "PHQ-9",
+      "answers": [
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 9,
+        "label": "Ringan",
+        "safety": false
+      }
+    },
+    {
+      "id": "PHQ-9-10",
+      "instrument": "PHQ-9",
+      "answers": [
+        3,
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 10,
+        "label": "Sedang",
+        "safety": false
+      }
+    },
+    {
+      "id": "PHQ-9-14",
+      "instrument": "PHQ-9",
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 14,
+        "label": "Sedang",
+        "safety": false
+      }
+    },
+    {
+      "id": "PHQ-9-15",
+      "instrument": "PHQ-9",
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 15,
+        "label": "Sedang-berat",
+        "safety": false
+      }
+    },
+    {
+      "id": "PHQ-9-19",
+      "instrument": "PHQ-9",
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 19,
+        "label": "Sedang-berat",
+        "safety": false
+      }
+    },
+    {
+      "id": "PHQ-9-20",
+      "instrument": "PHQ-9",
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 20,
+        "label": "Berat",
+        "safety": false
+      }
+    },
+    {
+      "id": "PHQ-9-27",
+      "instrument": "PHQ-9",
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 27,
+        "label": "Berat",
+        "safety": true
+      }
+    },
+    {
+      "id": "PHQ-9-missing",
+      "instrument": "PHQ-9",
+      "answers": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "incomplete",
+        "score": null
+      }
+    },
+    {
+      "id": "PHQ-9-invalid",
+      "instrument": "PHQ-9",
+      "answers": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "invalid",
+        "score": null
+      }
+    },
+    {
+      "id": "PHQ-9-safety-low-total",
+      "instrument": "PHQ-9",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 1,
+        "safety": true
+      }
+    },
+    {
+      "id": "PHQ-9-safety-incomplete",
+      "instrument": "PHQ-9",
+      "answers": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "expected": {
+        "status": "incomplete",
+        "score": null,
+        "safety": true
+      }
+    },
+    {
+      "id": "GAD-7-0",
+      "instrument": "GAD-7",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 0,
+        "label": "Minimal",
+        "safety": false
+      }
+    },
+    {
+      "id": "GAD-7-4",
+      "instrument": "GAD-7",
+      "answers": [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 4,
+        "label": "Minimal",
+        "safety": false
+      }
+    },
+    {
+      "id": "GAD-7-5",
+      "instrument": "GAD-7",
+      "answers": [
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 5,
+        "label": "Ringan",
+        "safety": false
+      }
+    },
+    {
+      "id": "GAD-7-9",
+      "instrument": "GAD-7",
+      "answers": [
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 9,
+        "label": "Ringan",
+        "safety": false
+      }
+    },
+    {
+      "id": "GAD-7-10",
+      "instrument": "GAD-7",
+      "answers": [
+        3,
+        3,
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 10,
+        "label": "Sedang",
+        "safety": false
+      }
+    },
+    {
+      "id": "GAD-7-14",
+      "instrument": "GAD-7",
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 14,
+        "label": "Sedang",
+        "safety": false
+      }
+    },
+    {
+      "id": "GAD-7-15",
+      "instrument": "GAD-7",
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 15,
+        "label": "Berat",
+        "safety": false
+      }
+    },
+    {
+      "id": "GAD-7-21",
+      "instrument": "GAD-7",
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 21,
+        "label": "Berat",
+        "safety": false
+      }
+    },
+    {
+      "id": "GAD-7-missing",
+      "instrument": "GAD-7",
+      "answers": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "incomplete",
+        "score": null
+      }
+    },
+    {
+      "id": "GAD-7-invalid",
+      "instrument": "GAD-7",
+      "answers": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "invalid",
+        "score": null
+      }
+    },
+    {
+      "id": "PSS-10-0",
+      "instrument": "PSS-10",
+      "answers": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        0,
+        4,
+        4,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 0,
+        "label": "Rendah (deskriptif)",
+        "safety": false
+      }
+    },
+    {
+      "id": "PSS-10-13",
+      "instrument": "PSS-10",
+      "answers": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        0,
+        4,
+        4,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 13,
+        "label": "Rendah (deskriptif)",
+        "safety": false
+      }
+    },
+    {
+      "id": "PSS-10-14",
+      "instrument": "PSS-10",
+      "answers": [
+        4,
+        4,
+        4,
+        2,
+        4,
+        0,
+        4,
+        4,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 14,
+        "label": "Sedang (deskriptif)",
+        "safety": false
+      }
+    },
+    {
+      "id": "PSS-10-26",
+      "instrument": "PSS-10",
+      "answers": [
+        4,
+        4,
+        4,
+        0,
+        0,
+        4,
+        2,
+        4,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 26,
+        "label": "Sedang (deskriptif)",
+        "safety": false
+      }
+    },
+    {
+      "id": "PSS-10-27",
+      "instrument": "PSS-10",
+      "answers": [
+        4,
+        4,
+        4,
+        0,
+        0,
+        4,
+        1,
+        4,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 27,
+        "label": "Tinggi (deskriptif)",
+        "safety": false
+      }
+    },
+    {
+      "id": "PSS-10-40",
+      "instrument": "PSS-10",
+      "answers": [
+        4,
+        4,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        4,
+        4
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 40,
+        "label": "Tinggi (deskriptif)",
+        "safety": false
+      }
+    },
+    {
+      "id": "PSS-10-missing",
+      "instrument": "PSS-10",
+      "answers": [
+        null,
+        0,
+        0,
+        4,
+        4,
+        0,
+        4,
+        4,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "incomplete",
+        "score": null
+      }
+    },
+    {
+      "id": "PSS-10-invalid",
+      "instrument": "PSS-10",
+      "answers": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "invalid",
+        "score": null
+      }
+    },
+    {
+      "id": "ISI-0",
+      "instrument": "ISI",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 0,
+        "label": "Tidak ada insomnia bermakna klinis",
+        "safety": false
+      }
+    },
+    {
+      "id": "ISI-7",
+      "instrument": "ISI",
+      "answers": [
+        4,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 7,
+        "label": "Tidak ada insomnia bermakna klinis",
+        "safety": false
+      }
+    },
+    {
+      "id": "ISI-8",
+      "instrument": "ISI",
+      "answers": [
+        4,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 8,
+        "label": "Subambang",
+        "safety": false
+      }
+    },
+    {
+      "id": "ISI-14",
+      "instrument": "ISI",
+      "answers": [
+        4,
+        4,
+        4,
+        2,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 14,
+        "label": "Subambang",
+        "safety": false
+      }
+    },
+    {
+      "id": "ISI-15",
+      "instrument": "ISI",
+      "answers": [
+        4,
+        4,
+        4,
+        3,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 15,
+        "label": "Sedang",
+        "safety": false
+      }
+    },
+    {
+      "id": "ISI-21",
+      "instrument": "ISI",
+      "answers": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 21,
+        "label": "Sedang",
+        "safety": false
+      }
+    },
+    {
+      "id": "ISI-22",
+      "instrument": "ISI",
+      "answers": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 22,
+        "label": "Berat",
+        "safety": false
+      }
+    },
+    {
+      "id": "ISI-28",
+      "instrument": "ISI",
+      "answers": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 28,
+        "label": "Berat",
+        "safety": false
+      }
+    },
+    {
+      "id": "ISI-missing",
+      "instrument": "ISI",
+      "answers": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "incomplete",
+        "score": null
+      }
+    },
+    {
+      "id": "ISI-invalid",
+      "instrument": "ISI",
+      "answers": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "invalid",
+        "score": null
+      }
+    },
+    {
+      "id": "PSS-10-reverse-baseline",
+      "instrument": "PSS-10",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "complete",
+        "score": 16,
+        "label": "Sedang (deskriptif)",
+        "safety": false
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-srq-5",
+      "facts": {
+        "srq_completed": true,
+        "srq_score": 5
+      },
+      "expected": [
+        "no_offer"
+      ]
+    },
+    {
+      "id": "rule-srq-6",
+      "facts": {
+        "srq_completed": true,
+        "srq_score": 6
+      },
+      "expected": [
+        "professional_evaluation"
+      ]
+    },
+    {
+      "id": "rule-missing",
+      "facts": {
+        "assessment_completed": true,
+        "anxiety_need": "unknown"
+      },
+      "expected": [
+        "no_suggestion"
+      ]
+    },
+    {
+      "id": "rule-before-assessment",
+      "facts": {
+        "assessment_completed": false,
+        "depression_need": "present"
+      },
+      "expected": [
+        "no_suggestion"
+      ]
+    },
+    {
+      "id": "rule-multi",
+      "facts": {
+        "assessment_completed": true,
+        "depression_need": "present",
+        "anxiety_need": "present",
+        "insomnia_need": "present",
+        "perceived_stress_need": "present"
+      },
+      "expected": [
+        "PHQ-9",
+        "GAD-7",
+        "ISI",
+        "PSS-10"
+      ],
+      "no_automatic_assignment": true
+    },
+    {
+      "id": "rule-safety",
+      "facts": {
+        "safety_signal": true,
+        "assessment_completed": true,
+        "anxiety_need": "present"
+      },
+      "expected": [
+        "safety_review"
+      ],
+      "routine_suppressed": true
+    },
+    {
+      "id": "rule-approval-blocked",
+      "facts": {
+        "recommendation_approved": true,
+        "approved_by_authorized_psychologist": true,
+        "instrument_validated": false
+      },
+      "expected": [
+        "no_assignment"
+      ]
+    },
+    {
+      "id": "rule-approval-valid",
+      "facts": {
+        "recommendation_approved": true,
+        "approved_by_authorized_psychologist": true,
+        "instrument_validated": true
+      },
+      "expected": [
+        "create_assignment_once"
+      ],
+      "clinical_test_fixture_only": true
+    },
+    {
+      "id": "rule-rejection",
+      "facts": {
+        "recommendation_approved": false,
+        "instrument_validated": true
+      },
+      "expected": [
+        "no_assignment"
+      ]
+    }
+  ]
+}

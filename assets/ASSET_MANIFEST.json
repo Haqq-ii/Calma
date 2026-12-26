@@ -1,0 +1,206 @@
+{
+  "source": "Figma Calma active design system & M01 Home",
+  "date": "2026-12-25",
+  "asset_count": 24,
+  "assets": [
+    {
+      "name": "logo-calma-flow",
+      "node_id": "182:5569",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5569",
+      "file": "logo-calma-flow.png",
+      "svg": "logo-calma-flow.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-netral",
+      "node_id": "182:5570",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5570",
+      "file": "lumi-netral.png",
+      "svg": "lumi-netral.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-mendengarkan",
+      "node_id": "182:5576",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5576",
+      "file": "lumi-mendengarkan.png",
+      "svg": "lumi-mendengarkan.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-menyapa",
+      "node_id": "182:5574",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5574",
+      "file": "lumi-menyapa.png",
+      "svg": "lumi-menyapa.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-berkedip",
+      "node_id": "182:5572",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5572",
+      "file": "lumi-berkedip.png",
+      "svg": "lumi-berkedip.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-menemani",
+      "node_id": "182:5580",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5580",
+      "file": "lumi-menemani.png",
+      "svg": "lumi-menemani.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-mengantuk",
+      "node_id": "182:5584",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5584",
+      "file": "lumi-mengantuk.png",
+      "svg": "lumi-mengantuk.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-merenung",
+      "node_id": "182:5578",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5578",
+      "file": "lumi-merenung.png",
+      "svg": "lumi-merenung.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-terkejut",
+      "node_id": "182:5582",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5582",
+      "file": "lumi-terkejut.png",
+      "svg": "lumi-terkejut.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-merayakan",
+      "node_id": "182:5590",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5590",
+      "file": "lumi-merayakan.png",
+      "svg": "lumi-merayakan.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-disentuh",
+      "node_id": "182:5592",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5592",
+      "file": "lumi-disentuh.png",
+      "svg": "lumi-disentuh.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-optimis",
+      "node_id": "182:5588",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5588",
+      "file": "lumi-optimis.png",
+      "svg": "lumi-optimis.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "lumi-beristirahat",
+      "node_id": "182:5586",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5586",
+      "file": "lumi-beristirahat.png",
+      "svg": "lumi-beristirahat.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "mood-kurang-baik",
+      "node_id": "218:11414",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=218-11414",
+      "file": "mood-kurang-baik.png",
+      "svg": "mood-kurang-baik.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "mood-sangat-berat",
+      "node_id": "218:11392",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=218-11392",
+      "file": "mood-sangat-berat.png",
+      "svg": "mood-sangat-berat.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "mood-baik",
+      "node_id": "218:11456",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=218-11456",
+      "file": "mood-baik.png",
+      "svg": "mood-baik.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "mood-biasa-saja",
+      "node_id": "218:11436",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=218-11436",
+      "file": "mood-biasa-saja.png",
+      "svg": "mood-biasa-saja.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "mood-sangat-baik",
+      "node_id": "218:11476",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=218-11476",
+      "file": "mood-sangat-baik.png",
+      "svg": "mood-sangat-baik.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "nav-home",
+      "node_id": "182:6082",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-6082",
+      "file": "nav-home.png",
+      "svg": "nav-home.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "nav-mind",
+      "node_id": "182:6085",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-6085",
+      "file": "nav-mind.png",
+      "svg": "nav-mind.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "nav-space",
+      "node_id": "182:6088",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-6088",
+      "file": "nav-space.png",
+      "svg": "nav-space.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "icon-bell",
+      "node_id": "182:5993",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5993",
+      "file": "icon-bell.png",
+      "svg": "icon-bell.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "icon-profile",
+      "node_id": "182:5995",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5995",
+      "file": "icon-profile.png",
+      "svg": "icon-profile.svg",
+      "purpose": "original approved vector; PNG rendered transparent from vector"
+    },
+    {
+      "name": "capsule-navigation",
+      "node_id": "182:6080",
+      "link": "https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-6080",
+      "file": "capsule-navigation.png",
+      "svg": null,
+      "purpose": "reference preview, not UI raster"
+    }
+  ],
+  "notes": [
+    "SVG isolated origin from Figma, preserve identity and colors; PNG derivatives for app use.",
+    "Capsule screenshot is a visual reference, implement Compose control rather than flatten it.",
+    "LUMI expression labels reflect design originals; several expressions share identical vector artwork.",
+    "Logo symbol exported; adaptive Android icon and launcher configuration must be built during implementation.",
+    "Font binary and license not bundled; obtain Plus Jakarta Sans through an official licensed distribution."
+  ]
+}

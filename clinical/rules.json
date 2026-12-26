@@ -1,0 +1,94 @@
+{
+  "version": "demo-rules-v1",
+  "status": "DRAFT_NOT_VALIDATED",
+  "source": "PRD v1.6",
+  "unknown_is_absent": false,
+  "engine": "forward_chaining",
+  "deterministic_sort": [
+    "priority_desc",
+    "id_asc"
+  ],
+  "max_firings": 100,
+  "rules": [
+    {
+      "id": "S01",
+      "priority": 1000,
+      "when": {
+        "safety_signal": true
+      },
+      "then": {
+        "route": "safety_review"
+      },
+      "stop_routine": true
+    },
+    {
+      "id": "R01",
+      "priority": 100,
+      "when": {
+        "srq_completed": true,
+        "srq_score": {
+          "gte": 6
+        }
+      },
+      "then": {
+        "offer": "professional_evaluation"
+      }
+    },
+    {
+      "id": "R02",
+      "priority": 50,
+      "when": {
+        "assessment_completed": true,
+        "depression_need": "present"
+      },
+      "then": {
+        "suggest": "PHQ-9"
+      }
+    },
+    {
+      "id": "R03",
+      "priority": 50,
+      "when": {
+        "assessment_completed": true,
+        "anxiety_need": "present"
+      },
+      "then": {
+        "suggest": "GAD-7"
+      }
+    },
+    {
+      "id": "R04",
+      "priority": 50,
+      "when": {
+        "assessment_completed": true,
+        "insomnia_need": "present"
+      },
+      "then": {
+        "suggest": "ISI"
+      }
+    },
+    {
+      "id": "R05",
+      "priority": 50,
+      "when": {
+        "assessment_completed": true,
+        "perceived_stress_need": "present"
+      },
+      "then": {
+        "suggest": "PSS-10"
+      }
+    },
+    {
+      "id": "R06",
+      "priority": 10,
+      "when": {
+        "recommendation_approved": true,
+        "approved_by_authorized_psychologist": true,
+        "instrument_validated": true
+      },
+      "then": {
+        "transaction": "create_assignment_once"
+      }
+    }
+  ]
+}

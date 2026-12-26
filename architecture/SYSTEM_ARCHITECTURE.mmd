@@ -1,0 +1,14 @@
+flowchart LR
+ A[Android Mahasiswa] --> B[Authenticated API]
+ P[Android Psikolog] --> B
+ ADM[Android Administrator] --> B
+ D[Desktop Psikolog/Admin fase 2] -.-> B
+ B --> X[Server auth + role + assignment + consent]
+ X --> E[Domain services]
+ E --> DB[(Supabase PostgreSQL)]
+ B --> AU[Supabase Auth]
+ E --> ST[Private Storage]
+ E --> S[Deterministic scoring & forward chaining]
+ E --> L[AI gateway limited context]
+ L --> M[LLM provider pending approval]
+ E --> W[Safety and audit]

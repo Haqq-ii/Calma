@@ -1,0 +1,3 @@
+PASS: 57 unique Android routes (10 admin), 3 role starter schema, explicit moderation/validator grants, 15 admin Figma frame references, PRD v1.8.
+PASS: 51 mechanical score fixtures, 9 logical rule fixtures, 45 OpenAPI operations, JSON parse & internal references, source DOCX ZIP integrity. Not an application test.
+SQL not executed; clinical validation pending; Figma links require user access.

@@ -1,0 +1,20 @@
+classDiagram
+ class CheckInRepository{
+  <<interface>>
+  +observe() Flow
+  +save() suspend
+ }
+ class BaseCalmaViewModel{
+  <<abstract>>
+  #launchTask()
+ }
+ CheckInRepository <|.. RemoteCheckInRepository
+ CheckInRepository <|.. FakeCheckInRepository
+ BaseCalmaViewModel <|-- DailyCheckInViewModel
+ BaseCalmaViewModel <|-- ScreeningViewModel
+ DailyCheckInScreen --> DailyCheckInViewModel
+ ScreeningFormScreen --> ScreeningViewModel
+ DailyCheckInViewModel --> CheckInRepository
+ RemoteCheckInRepository --> CalmaApi
+ RemoteCheckInRepository --> DraftDao
+ CheckInRepository --> DailyEntry

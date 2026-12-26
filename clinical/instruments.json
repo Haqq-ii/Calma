@@ -1,0 +1,219 @@
+{
+  "registry_version": "demo-reference-v1",
+  "purpose": "Algorithm fixtures only; no official item text or authorization to activate.",
+  "instruments": [
+    {
+      "code": "SRQ-20",
+      "items": 20,
+      "period_days": 30,
+      "response_min": 0,
+      "response_max": 1,
+      "score_max": 20,
+      "reverse": [],
+      "safety": {
+        "item": 17,
+        "positive_min": 1
+      },
+      "bands": [
+        {
+          "min": 0,
+          "max": 5,
+          "label": "Di bawah ambang penapisan ILP"
+        },
+        {
+          "min": 6,
+          "max": 20,
+          "label": "Indikasi evaluasi lebih lanjut"
+        }
+      ],
+      "entry": "self_or_professional",
+      "source": "KMK 2015/2023 ILP table 26",
+      "status": "LOCKED_FOR_CLINICAL",
+      "version_id": null,
+      "official_items": null,
+      "locale_validation": null,
+      "digital_license": null,
+      "scoring_reference_only": true,
+      "score_min": 0
+    },
+    {
+      "code": "PHQ-9",
+      "items": 9,
+      "period_days": 14,
+      "response_min": 0,
+      "response_max": 3,
+      "score_max": 27,
+      "reverse": [],
+      "safety": {
+        "item": 9,
+        "positive_min": 1
+      },
+      "bands": [
+        {
+          "min": 0,
+          "max": 4,
+          "label": "Minimal"
+        },
+        {
+          "min": 5,
+          "max": 9,
+          "label": "Ringan"
+        },
+        {
+          "min": 10,
+          "max": 14,
+          "label": "Sedang"
+        },
+        {
+          "min": 15,
+          "max": 19,
+          "label": "Sedang-berat"
+        },
+        {
+          "min": 20,
+          "max": 27,
+          "label": "Berat"
+        }
+      ],
+      "entry": "assignment_only",
+      "source": "Kroenke et al. 2001 DOI 10.1046/j.1525-1497.2001.016009606.x",
+      "status": "LOCKED_FOR_CLINICAL",
+      "version_id": null,
+      "official_items": null,
+      "locale_validation": null,
+      "digital_license": null,
+      "scoring_reference_only": true,
+      "score_min": 0
+    },
+    {
+      "code": "GAD-7",
+      "items": 7,
+      "period_days": 14,
+      "response_min": 0,
+      "response_max": 3,
+      "score_max": 21,
+      "reverse": [],
+      "safety": null,
+      "bands": [
+        {
+          "min": 0,
+          "max": 4,
+          "label": "Minimal"
+        },
+        {
+          "min": 5,
+          "max": 9,
+          "label": "Ringan"
+        },
+        {
+          "min": 10,
+          "max": 14,
+          "label": "Sedang"
+        },
+        {
+          "min": 15,
+          "max": 21,
+          "label": "Berat"
+        }
+      ],
+      "entry": "assignment_only",
+      "source": "Spitzer et al. 2006 DOI 10.1001/archinte.166.10.1092",
+      "status": "LOCKED_FOR_CLINICAL",
+      "version_id": null,
+      "official_items": null,
+      "locale_validation": null,
+      "digital_license": null,
+      "scoring_reference_only": true,
+      "score_min": 0
+    },
+    {
+      "code": "PSS-10",
+      "items": 10,
+      "period_label": "1 bulan",
+      "response_min": 0,
+      "response_max": 4,
+      "score_max": 40,
+      "reverse": [
+        4,
+        5,
+        7,
+        8
+      ],
+      "safety": null,
+      "bands": [
+        {
+          "min": 0,
+          "max": 13,
+          "label": "Rendah (deskriptif)"
+        },
+        {
+          "min": 14,
+          "max": 26,
+          "label": "Sedang (deskriptif)"
+        },
+        {
+          "min": 27,
+          "max": 40,
+          "label": "Tinggi (deskriptif)"
+        }
+      ],
+      "entry": "assignment_only",
+      "source": "CMU PSS; PRD v1.6 reference 22 for descriptive bands",
+      "status": "LOCKED_FOR_CLINICAL",
+      "version_id": null,
+      "official_items": null,
+      "locale_validation": null,
+      "digital_license": null,
+      "scoring_reference_only": true,
+      "score_min": 0
+    },
+    {
+      "code": "ISI",
+      "items": 7,
+      "period_label": "Versi sah; contoh 2 minggu",
+      "response_min": 0,
+      "response_max": 4,
+      "score_max": 28,
+      "reverse": [],
+      "safety": null,
+      "bands": [
+        {
+          "min": 0,
+          "max": 7,
+          "label": "Tidak ada insomnia bermakna klinis"
+        },
+        {
+          "min": 8,
+          "max": 14,
+          "label": "Subambang"
+        },
+        {
+          "min": 15,
+          "max": 21,
+          "label": "Sedang"
+        },
+        {
+          "min": 22,
+          "max": 28,
+          "label": "Berat"
+        }
+      ],
+      "entry": "assignment_only",
+      "source": "Bastien et al. 2001 DOI 10.1016/S1389-9457(00)00065-4",
+      "status": "LOCKED_FOR_CLINICAL",
+      "version_id": null,
+      "official_items": null,
+      "locale_validation": null,
+      "digital_license": null,
+      "scoring_reference_only": true,
+      "score_min": 0
+    }
+  ],
+  "backlog": [
+    "CBI-S",
+    "WHO-5",
+    "SPIN",
+    "UCLA",
+    "PSQI"
+  ]
+}

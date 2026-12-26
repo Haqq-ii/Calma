@@ -1,0 +1,44 @@
+{
+  "font": {
+    "family": "Plus Jakarta Sans"
+  },
+  "color": {
+    "primary": "#326C83",
+    "ink": "#243F4B",
+    "mist": "#A4CCE8",
+    "surface": "#FFFFFF",
+    "soft": "#E6F2FA",
+    "breeze": "#A9C8D4",
+    "cream": "#FFFCF6",
+    "border": "#D0E1E7",
+    "danger": "#A23C3B",
+    "green": "#276753",
+    "cardPrimary": "#F8FCFF",
+    "cardSecondary": "#F3F9FC",
+    "cardBorder": "#D9E8F1",
+    "mood1": "#F08085",
+    "mood2": "#F5A15C",
+    "mood3": "#E9BE48",
+    "mood4": "#66C5A1",
+    "mood5": "#69A5F1"
+  },
+  "shadow": {
+    "cardPrimary": {
+      "offsetX": 0,
+      "offsetY": 4,
+      "blur": 14,
+      "color": "#326C83",
+      "opacity": 0.08
+    }
+  },
+  "source": "Figma Calma board 182:5546, verified 25 Dec 2026",
+  "spacing_dp_proposal": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "minimum_touch_dp": 48
+}
