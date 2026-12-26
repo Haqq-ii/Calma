@@ -1,8 +1,8 @@
 # Calma Android
 
-Foundation Phase 1 menyediakan satu aplikasi Compose dengan package `com.fantasticefive.calma`. Layar awal menampilkan nama Calma. Tombol **Info aplikasi** membuka versi dari build lokal dan **Tutup info** menyembunyikannya. Ikon launcher memakai path asli dari [logo Kit](../assets/logo-calma-flow.svg). Aplikasi tidak memerlukan login, koneksi layanan, izin runtime, atau data pengguna.
+Foundation Phase 3 menggunakan satu aplikasi Compose dengan package `com.fantasticefive.calma`. Buka [panduan navigasi dan akun demo](../docs/NAVIGATION_AUTH_ANDROID.md) untuk login, persetujuan, peran, pengujian dan batas simulasi. Info versi Phase 1 tetap dapat dibuka dari **Tentang Calma** di splash. Ikon launcher memakai path asli dari [logo Kit](../assets/logo-calma-flow.svg).
 
-Untuk Foundation Phase 2, buka [panduan Design System Android](../docs/DESIGN_SYSTEM_ANDROID.md). Gunakan **Calma Showcase** untuk galeri debug dan **Calma** untuk layar dasar.
+Untuk Foundation Phase 2, buka [panduan Design System Android](../docs/DESIGN_SYSTEM_ANDROID.md). Gunakan **Calma Showcase** untuk galeri debug dan **Calma** untuk splash atau sesi yang dipulihkan.
 
 ## Menjalankan proyek
 
@@ -42,7 +42,7 @@ adb install -r .\android\app\build\outputs\apk\debug\app-debug.apk
 adb shell am start -W -n com.fantasticefive.calma/.MainActivity
 ```
 
-QA memeriksa nama Calma, mengetuk **Info aplikasi**, mencocokkan teks versi dengan `versionName`, lalu mengetuk **Tutup info**. Pastikan layar awal kembali tanpa crash.
+Dari splash, QA membuka **Tentang Calma**, mengetuk **Info aplikasi**, mencocokkan teks versi dengan `versionName`, lalu mengetuk **Tutup info**. Pastikan layar awal kembali tanpa crash.
 
 ## Struktur aktual
 
@@ -69,6 +69,8 @@ Developer menempatkan data dan UI per fitur. Composable menerima state dan callb
 ## Design System Android
 
 Package `com.fantasticefive.calma.core.designsystem` berada di `app/src/main/kotlin`. Komponen menerima state dan callback dari pemanggil. Contoh tiga peran, Compose Preview dan Activity galeri berada di `app/src/debug`. Tes komponen ada di `app/src/test` dan `app/src/androidTest`. Versi Compose mengikuti BOM yang sama untuk semua varian. Lihat [konfigurasi showcase](../.run/Calma%20Showcase.run.xml) dan [hasil verifikasi Phase 2](../docs/DESIGN_SYSTEM_ANDROID.md#verifikasi).
+
+Navigation Compose 2.9.8, Kotlin Serialization 2.3.21 dan kotlinx.serialization JSON 1.9.0 mendukung rute dan penyimpanan sesi demo.
 
 ## Review bersama
 

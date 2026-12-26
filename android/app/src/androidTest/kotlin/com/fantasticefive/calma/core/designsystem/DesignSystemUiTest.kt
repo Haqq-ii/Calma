@@ -196,6 +196,7 @@ class BaselineRegressionTest {
 
     @Test
     fun infoToggleStillWorks() {
+        ui.onNodeWithText("Tentang Calma").performScrollTo().performClick()
         ui.onNodeWithText("Calma").assertIsDisplayed()
         ui.onNodeWithText("Info aplikasi").performClick()
         ui.onNodeWithText("Versi ${BuildConfig.VERSION_NAME}").assertIsDisplayed()
