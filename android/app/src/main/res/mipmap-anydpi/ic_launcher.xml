@@ -1,0 +1,25 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@android:color/white" />
+    <foreground>
+        <!-- Center the original paths from assets/logo-calma-flow.svg in the safe zone. -->
+        <vector
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="270"
+            android:viewportHeight="270">
+            <group
+                android:translateX="59.1435"
+                android:translateY="76.9155">
+                <path
+                    android:fillColor="#326C83"
+                    android:pathData="M5.96523 94.6062C-6.03477 75.6062 0.965233 48.6062 18.9652 27.6062C37.9652 5.60623 62.9652 -2.39377 86.9652 0.606234C111.965 2.60623 132.965 20.6062 144.965 45.6062C155.965 68.6062 152.965 92.6062 139.965 102.606C127.965 110.606 109.965 105.606 92.9652 97.6062C70.9652 110.606 33.9652 119.606 13.9652 112.606C9.96523 108.606 6.96523 102.606 5.96523 94.6062Z" />
+                <path
+                    android:fillColor="#FFFCF6"
+                    android:pathData="M32.9652 68.6062C47.9652 46.6062 72.9652 23.6062 96.9652 22.6062C115.965 21.6062 132.965 27.6062 135.965 37.6062C140.965 55.6062 118.965 75.6062 89.9652 84.6062C68.9652 78.6062 49.9652 71.6062 32.9652 68.6062Z" />
+                <path
+                    android:fillColor="#A9C8D4"
+                    android:pathData="M8.96523 105.606C16.9652 88.6062 23.9652 75.6062 32.9652 68.6062C52.9652 72.6062 70.9652 79.6062 90.9652 87.6062L106.965 97.6062C77.9652 112.606 42.9652 120.606 17.9652 113.606C12.9652 111.606 9.96523 108.606 8.96523 105.606Z" />
+            </group>
+        </vector>
+    </foreground>
+</adaptive-icon>

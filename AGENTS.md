@@ -10,7 +10,7 @@
 2. Implementasikan satu vertical slice, gunakan repository dan model typed, UI state loading/empty/error/success.
 3. Perbarui migration/API contract bila perlu; tidak melakukan destructive migration diam-diam.
 4. Tulis unit test, integration test dan UI test relevan; jalankan build, lint dan test. Laporkan output riil, bukan klaim.
-5. Commit kecil dengan pesan feat/fix/test/docs; update task checklist. Jangan menyimpan secret, credential, log sensitif atau data nyata.
+5. Laporkan perubahan, bukti tes, dan status checklist untuk review manual. Jangan menyimpan secret, credential, log sensitif atau data nyata.
 6. Bila tidak dapat build atau menjalankan test, laporkan alasan dan langkah verifikasi. Jangan menyebut siap demo bila blocker P0.
 
 ## Klinis dan etika (non-negotiable)
@@ -34,5 +34,8 @@
 - Admin Android (desktop tahap berikutnya) mengelola metadata akun, verifikasi, status layanan, audit. Permission moderator dan validator klinis terpisah, server-side; tidak otomatis memiliki akses klinis. Setiap keputusan administratif beralasan dan diaudit.
 
 ## Kolaborasi
-- Baca docs/DEVELOPMENT_HANDOFF.md dan TEAM_WORKFLOW.md. Bekerja pada branch milik task; jangan otomatis commit/push/merge. Jangan ubah file lintas fitur tanpa koordinasi. README untuk manusia, instruksi AI di sini.
+- Baca docs/DEVELOPMENT_HANDOFF.md dan docs/TEAM_WORKFLOW.md. Kebijakan Git dan pembagian tim di sini menggantikan contoh alur lama yang bertentangan dalam Kit.
+- Fantastice Five terdiri dari 4 Developer dan 1 QA/Software Tester. Developer bertanggung jawab atas implementasi dan unit test. QA menyiapkan skenario, memverifikasi hasil, dan melaporkan regresi. Pengembangan fitur paralel baru dimulai setelah Foundation berhasil dibangun, diuji, dan ditinjau bersama.
+- Verifikasi branch sebelum mengedit. Untuk Foundation, hanya bekerja di `feat/foundation`. Jika branch berbeda, hentikan dan laporkan kepada anggota. Koordinasikan perubahan lintas fitur.
+- Agen dilarang melakukan commit, push, membuat pull request, merge, mengubah identitas Git author/committer, atau menambahkan AI sebagai co-author. Anggota tim menangani aktivitas Git tersebut secara manual setelah review. Biarkan perubahan agen tanpa staging untuk diperiksa tim.
 - Figma aktif Admin Android: https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=264-1586. 57 route domain; UI states tidak menjadi rute terpisah. Figma Specs v1.1 historis, kit v1.2 menang jika ada konflik.
