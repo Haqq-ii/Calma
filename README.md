@@ -61,3 +61,5 @@ Skrining bukan diagnosis; AI bukan pengganti psikolog. Jangan menggunakan data p
 
 ## Tim
 Fantastice Five — pengembangan aplikasi informatika medis dan aplikasi bergerak. Nama/NIM dan pembagian final diisi tim.
+
+- **Rayhan Fadhlurrahman** — `24523223`
