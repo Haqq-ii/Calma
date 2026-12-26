@@ -2,6 +2,8 @@
 
 Foundation Phase 1 menyediakan satu aplikasi Compose dengan package `com.fantasticefive.calma`. Layar awal menampilkan nama Calma. Tombol **Info aplikasi** membuka versi dari build lokal dan **Tutup info** menyembunyikannya. Ikon launcher memakai path asli dari [logo Kit](../assets/logo-calma-flow.svg). Aplikasi tidak memerlukan login, koneksi layanan, izin runtime, atau data pengguna.
 
+Untuk Foundation Phase 2, buka [panduan Design System Android](../docs/DESIGN_SYSTEM_ANDROID.md). Gunakan **Calma Showcase** untuk galeri debug dan **Calma** untuk layar dasar.
+
 ## Menjalankan proyek
 
 ### Android Studio 2026.2.3
@@ -64,11 +66,15 @@ Developer menempatkan data dan UI per fitur. Composable menerima state dan callb
 - Plugin Compose Compiler 2.3.21, Compose BOM 2026.09.00 dengan UI 1.12.1 serta Material 3 1.4.0.
 - Activity Compose 1.13.0, Lifecycle Runtime Compose dan ViewModel Compose 2.11.0, Coroutines Core 1.10.2, JUnit 4.13.2. Sumber versi ada di [Version Catalog](../gradle/libs.versions.toml).
 
+## Design System Android
+
+Package `com.fantasticefive.calma.core.designsystem` berada di `app/src/main/kotlin`. Komponen menerima state dan callback dari pemanggil. Contoh tiga peran, Compose Preview dan Activity galeri berada di `app/src/debug`. Tes komponen ada di `app/src/test` dan `app/src/androidTest`. Versi Compose mengikuti BOM yang sama untuk semua varian. Lihat [konfigurasi showcase](../.run/Calma%20Showcase.run.xml) dan [hasil verifikasi Phase 2](../docs/DESIGN_SYSTEM_ANDROID.md#verifikasi).
+
 ## Review bersama
 
 Empat developer dan satu QA/Software Tester mengikuti [AGENTS.md](../AGENTS.md). Fitur paralel menunggu keberhasilan build, pengujian dan review bersama. Tim menangani aktivitas Git secara manual. Design System, navigasi role, autentikasi, backend, SPKK, AI dan desktop berada di luar Phase 1.
 
-## Verifikasi lokal 26 Desember 2026
+## Arsip verifikasi Phase 1 pada 26 Desember 2026
 
 | Pemeriksaan | Hasil |
 | --- | --- |
@@ -85,6 +91,6 @@ Dua eksekusi Gradle awal bertumpang tindih dan gagal saat menulis laporan unit t
 
 Setelah pemindahan konfigurasi, verifikasi dari root menampilkan `Root project 'Calma'` di `D:\Calma` dan `:app` di `android/app`. Perintah `.\gradlew.bat --console=plain --offline --max-workers=2 projects :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` berhasil dengan 54 tugas dijalankan, dua tes lulus dan lint 0 error serta 10 peringatan. Mode offline memerlukan cache lengkap.
 
-Sinkronisasi IDE lama untuk `android/` berakhir dengan `Gradle sync cancelled`. Sync dan tombol Run dari workspace root masih perlu diverifikasi setelah memuat ulang proyek. Hasil uji emulator di atas berasal dari bootstrap awal. Gradle otomatis memuat [gradle/libs.versions.toml](../gradle/libs.versions.toml) sebagai `libs`. Hindari mendaftarkan katalog itu dua kali. Lihat [dokumentasi Gradle](https://docs.gradle.org/current/userguide/version_catalogs.html), [sinkronisasi Android Studio](https://developer.android.com/build#sync-files) dan [konfigurasi Run](https://developer.android.com/studio/run/rundebugconfig).
+Sinkronisasi IDE lama untuk `android/` berakhir dengan `Gradle sync cancelled`. Setelah impor ulang, tim mengonfirmasi aplikasi berhasil dijalankan dari workspace root melalui Android Studio pada emulator API 35. Hasil uji emulator di atas berasal dari bootstrap awal. Gradle otomatis memuat [gradle/libs.versions.toml](../gradle/libs.versions.toml) sebagai `libs`. Hindari mendaftarkan katalog itu dua kali. Lihat [dokumentasi Gradle](https://docs.gradle.org/current/userguide/version_catalogs.html), [sinkronisasi Android Studio](https://developer.android.com/build#sync-files) dan [konfigurasi Run](https://developer.android.com/studio/run/rundebugconfig).
 
-Belum ada pengujian pada perangkat fisik, API 26 atau API 37, pengujian UI instrumentasi otomatis maupun build rilis. Evaluasi aturan ekstraksi data sebelum penyimpanan privat ditambahkan dan tinjau ikon monokrom bersama desain.
+Pada Phase 1 belum ada pengujian pada perangkat fisik, API 26 atau API 37, pengujian UI instrumentasi otomatis maupun build rilis. Evaluasi aturan ekstraksi data sebelum penyimpanan privat ditambahkan dan tinjau ikon monokrom bersama desain.

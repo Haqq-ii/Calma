@@ -2,9 +2,9 @@
 
 Calma adalah aplikasi pendamping kesehatan mental mahasiswa yang menghubungkan monitoring harian, skrining terarah, konsultasi psikolog, dan tindak lanjut dalam satu pengalaman yang aman. Sistem Pendukung Keputusan Klinis (SPKK) berbasis Forward Chaining membantu psikolog memilih pemeriksaan setelah asesmen; keputusan klinis tetap berada pada profesional. LUMI adalah pendamping refleksi nonklinis.
 
-> Status proyek akademik Fantastice Five (PAIM & PAB) · Development Kit v1.2. Foundation Phase 1 menyediakan aplikasi Android dasar. Backend dan validasi klinis belum tersedia. Demo menggunakan data sintetis.
+> Status proyek akademik Fantastice Five (PAIM & PAB) · Development Kit v1.2. Foundation Phase 2 menyediakan sistem desain Compose dan galeri interaktif khusus debug. Backend dan validasi klinis belum tersedia. Demo menggunakan data sintetis.
 
-## Fitur
+## Cakupan fitur yang direncanakan
 - **Mahasiswa:** Home (mood, diary, reminder), Mind (SRQ-20, konsultasi dan pemeriksaan yang ditugaskan), Space (LUMI, Community, edukasi, Calma Care).
 - **Psikolog:** dashboard, pasien, jadwal, asesmen, rekomendasi yang dapat ditinjau, diagnosis profesional, Care Plan, dan Knowledge Base.
 - **Administrator:** Dashboard, Pengguna, Kelola (verifikasi, status akun, moderasi bila berizin, audit, pengaturan). Tidak memiliki akses klinis secara default.
@@ -51,6 +51,7 @@ Buka **root Calma** di Android Studio. Gradle memetakan `:app` langsung ke `andr
 4. Di Android Studio, sinkronkan Gradle dari root, pilih konfigurasi **Calma** dan perangkat, lalu klik **Run**. Jangan menjalankan SQL di produksi atau menyimpan secret di Git.
 
 ## Desain & dokumentasi
+- [Panduan komponen Android](docs/DESIGN_SYSTEM_ANDROID.md) · Pilih **Calma Showcase** pada varian **debug** untuk menjelajahi Ocean Mist, LUMI dan contoh tiga peran.
 - [Figma Calma](https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma)
 - [Administrator Android](https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=264-1586)
 - [PRD implementasi](docs/PRD.md) · [PAB coverage](docs/PAB_IMPLEMENTATION_MAP.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md)
