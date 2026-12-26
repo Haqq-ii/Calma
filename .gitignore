@@ -2,6 +2,13 @@
 .env.*
 !.env.example
 local.properties
+secrets.properties
+keystore.properties
+.kotlin/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
 *.keystore
 *.jks
 .idea/
