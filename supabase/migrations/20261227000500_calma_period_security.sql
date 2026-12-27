@@ -1,3 +1,7 @@
+-- One atomic statement keeps LOCK TABLE and all DDL together under the CLI's
+-- implicit batch transaction, including the runner-managed version insert.
+do $calma_005$
+begin
 -- Foundation 4A.2 refinement. Run atomically after 004.
 -- An optional result-specific grant narrows a live care.results permission.
 -- Its parent ID is resolved by the database, never supplied by the client.
@@ -343,3 +347,5 @@ end
 $$;
 
 revoke all on all functions in schema calma_private from public, anon, authenticated, service_role;
+end
+$calma_005$;

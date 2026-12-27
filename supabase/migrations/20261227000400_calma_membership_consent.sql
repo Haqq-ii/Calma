@@ -1,3 +1,7 @@
+-- One atomic statement keeps LOCK TABLE and all DDL together under the CLI's
+-- implicit batch transaction, including the runner-managed version insert.
+do $calma_004$
+begin
 -- 4A.2. PostgreSQL 15+. Run as ONE transaction through the migration runner.
 -- Fail before any DDL if the runner does not provide a transaction.
 lock table public.case_members, public.consents, public.appointments, public.assignments
@@ -175,3 +179,5 @@ create trigger immutable_report_target before update of target_id,target_type on
 revoke all on function calma_private.check_period(), calma_private.require_current_period(),
   calma_private.revoke_consent(uuid,uuid), calma_private.case_access(uuid,uuid,text,text)
   from public, anon, authenticated, service_role;
+end
+$calma_004$;
