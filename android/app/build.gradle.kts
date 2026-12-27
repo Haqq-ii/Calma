@@ -1,7 +1,20 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
+}
+
+val local = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val mode = providers.gradleProperty("calma.mode").orNull ?: local.getProperty("calma.mode", "dev")
+require(mode in setOf("dev", "test", "demo")) { "Unknown Calma environment" }
+val publishable = if (mode == "demo") "" else local.getProperty("calma.$mode.publishableKey", "")
+require(publishable.isEmpty() || publishable.matches(Regex("sb_publishable_[A-Za-z0-9_-]{12,200}"))) {
+    "Only a project publishable key is allowed"
 }
 
 android {
@@ -10,6 +23,10 @@ android {
 
     defaultConfig {
         applicationId = "com.fantasticefive.calma"
+        // Reserve .test for the demo instrumentation APK.
+        if (mode != "demo") applicationIdSuffix = if (mode == "test") ".qa" else ".dev"
+        buildConfigField("String", "CALMA_MODE", "\"$mode\"")
+        buildConfigField("String", "CALMA_PUBLIC", "\"$publishable\"")
         minSdk = 26
         targetSdk = 37
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -29,6 +46,8 @@ android {
 }
 
 dependencies {
+    implementation(libs.retrofit.core)
+    implementation(libs.retrofit.serialization)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.foundation)

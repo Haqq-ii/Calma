@@ -1,0 +1,4 @@
+# Merge into local.properties at the repository root. Preserve sdk.dir.
+calma.mode=dev
+calma.dev.publishableKey=
+calma.test.publishableKey=

@@ -23,7 +23,10 @@ interface AuthRepository : SessionManager {
     suspend fun acceptPrivacy(understood: Boolean, agreed: Boolean)
 }
 
-enum class AuthIssue { InvalidEmail, InvalidName, ShortPassword, InvalidCredentials, Duplicate, Consent, Storage }
+enum class AuthIssue { InvalidEmail, InvalidName, ShortPassword, InvalidCredentials, Duplicate, Consent, Storage,
+    Configuration, Offline, Timeout, Unconfirmed, Expired, Denied, RateLimit, Conflict, NotFound,
+    Unavailable, PolicyLocked, LogoutLocal, Unexpected,
+}
 
 class AuthFailure(val issue: AuthIssue) : Exception()
 

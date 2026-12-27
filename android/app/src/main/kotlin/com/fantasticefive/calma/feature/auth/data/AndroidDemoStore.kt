@@ -11,10 +11,23 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 import kotlinx.serialization.json.Json
 
-/** One encrypted snapshot for this offline demo. All calls run on the repository IO dispatcher. */
 internal class AndroidDemoStore(context: Context) : DemoStore {
-    private val file = AtomicFile(context.noBackupFilesDir.resolve("demo-auth-v1"))
-    private val alias = "calma-demo-v1"
+    private val storage = EncryptedFile(context, "demo-auth-v1", "calma-demo-v1")
+    override fun read() = storage.read()?.let { Json.decodeFromString(DemoSnapshot.serializer(), it) }
+        ?: DemoSnapshot()
+
+    override fun write(snapshot: DemoSnapshot) =
+        storage.write(Json.encodeToString(DemoSnapshot.serializer(), snapshot))
+}
+
+internal class EncryptedFile(context: Context, name: String, private val alias: String) {
+    private val file = AtomicFile(context.noBackupFilesDir.resolve(name))
+
+    fun clear() {
+        file.delete()
+        KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(alias)
+        check(!file.baseFile.exists())
+    }
 
     private fun key(): SecretKey {
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -29,21 +42,21 @@ internal class AndroidDemoStore(context: Context) : DemoStore {
             .apply { init(spec) }.generateKey()
     }
 
-    override fun read(): DemoSnapshot {
-        if (!file.baseFile.exists()) return DemoSnapshot()
+    fun read(): String? {
+        if (!file.baseFile.exists()) return null
         val bytes = file.readFully()
         require(bytes.size > 12 + 16)
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, bytes, 0, 12))
         val clear = cipher.doFinal(bytes, 12, bytes.size - 12)
-        return Json.decodeFromString(DemoSnapshot.serializer(), clear.decodeToString())
+        return clear.decodeToString()
     }
 
-    override fun write(snapshot: DemoSnapshot) {
+    fun write(value: String) {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE, key())
         check(cipher.iv.size == 12)
-        val payload = cipher.doFinal(Json.encodeToString(DemoSnapshot.serializer(), snapshot).encodeToByteArray())
+        val payload = cipher.doFinal(value.encodeToByteArray())
         val stream = file.startWrite()
         try {
             stream.write(cipher.iv)
