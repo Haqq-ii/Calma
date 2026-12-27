@@ -1,0 +1,26 @@
+{
+  "environment": "test",
+  "project_ref": "cgsjvybwtfngxdjgzaij",
+  "supabase_url": "https://cgsjvybwtfngxdjgzaij.supabase.co",
+  "auth_path": "/auth/v1",
+  "edge_path": "/functions/v1/calma/v1",
+  "publishable_key_variable": "CALMA_PUBLISHABLE_KEY",
+  "api_contract": "0.4.0",
+  "edge_deployed": true,
+  "enabled_operations": [
+    "get_me",
+    "get_cases",
+    "post_consents",
+    "post_consents_id_revoke"
+  ],
+  "roles": [
+    "student",
+    "psychologist",
+    "admin"
+  ],
+  "policy_versions": {
+    "care": "test-4a-v1",
+    "lumi": "test-4a-v1"
+  },
+  "synthetic_only": true
+}

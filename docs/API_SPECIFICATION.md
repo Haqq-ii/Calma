@@ -50,7 +50,20 @@ student, psychologist, admin; moderasi melalui admin dengan grant moderation.rev
 - LUMI {message, conversation_id?, context_scopes[]}; server menghitung scope diizinkan; response {text, safety_route, context_used, suggested_actions[]}. Konten diary raw opt-in terpisah; no diagnosis.
 - List cursor pagination. GET safety tanpa auth dan cache minimal terverifikasi; no live service claim.
 
-## Operasional/avatar (draft v0.2, Android administrator + desktop fase 2)
+## Perubahan kontrak v0.4.0 · Foundation 4A.2
+
+Draf ini memperketat payload dan tetap memakai 45 operasi. Perbarui klien saat integrasi. Seluruh identitas aktor dan pemilik berasal dari sesi yang diverifikasi server.
+
+- `GET /cases` mengembalikan ID dan status kasus. Hanya mahasiswa pemilik yang menerima `consent_recipients` berisi pasangan `grantee_id` dan `membership_id` aktif yang terverifikasi. Daftar penerima tidak memberi akses ke data klinis.
+- `POST /consents` menerima satu scope dan `policy_version` yang masih berlaku. Untuk `care`, `care.checkins` atau `care.results`, wajib kirim `case_id`, `grantee_id` dan `membership_id` dari pilihan mahasiswa. Server memeriksa pemilik, kasus terbuka, status akun dan periode penugasan yang sama. Tolak permintaan lama setelah penugasan ulang. Jangan mengganti ID secara otomatis.
+- Izin dasar `care.results` hanya berlaku bagi hasil penugasan pada periode yang sama. Untuk membagikan satu hasil lama atau hasil SRQ mandiri, mahasiswa memilih hasil dan penerima secara eksplisit, lalu mengirim `POST /consents` baru dengan `scope=care.results`, `result_id`, `case_id` tujuan, `grantee_id`, `membership_id` dan `policy_version`. Server memeriksa kepemilikan dan mengikat izin tambahan ke izin dasar saat ini. Jangan menerima `parent_consent_id` dari klien atau mengirim ulang otomatis setelah pencabutan. `share_result_id` saat konsultasi hanya referensi. Izin berbagi hasil tidak membuka jawaban atau penugasan lama.
+- Cabut satu izin tambahan melalui ID-nya. Pencabutan izin dasar membatalkan akses semua izin turunannya. Pemberian izin dasar baru tidak menghidupkan izin tambahan lama.
+- Untuk `lumi.chat`, `lumi.checkins` dan `lumi.diary`, hilangkan ID kasus, periode, penerima dan hasil. Izin percakapan tidak mencakup sumber tambahan. Daftar scope ini hanya mencakup berbagi data Care dan LUMI. Persetujuan akun dan kebijakan sumber data memerlukan keputusan terpisah sebelum integrasi. Jangan kirim data sebelum kebijakan disetujui.
+- `POST /consents/{id}/revoke` memakai ID persetujuan dan sesi pemilik tanpa body. Pencabutan berulang mengembalikan ID dan status `revoked` yang sama. Waktu pertama dipertahankan. ID asing dan tidak ditemukan sama-sama dipetakan ke 404. Cabut izin lama meskipun penugasan telah berakhir. Server memeriksa ulang setiap akses setelah pencabutan.
+- `POST /community/reports` memerlukan `target_type` berupa `post` atau `comment`, `target_id` dan `reason` yang tidak kosong. Cari hanya pada jenis yang dipilih, cek visibilitas dan blokir. Moderator tidak boleh mengganti target.
+- `POST /assessments` menerima SRQ-20 mandiri tanpa `assignment_id`. Empat instrumen spesifik memerlukan ID penugasan aktif yang cocok dengan pemilik, periode, versi dan persetujuan. Bentuk payload yang valid tidak membuka kunci klinis.
+
+## Operasional/avatar (Android administrator + desktop fase 2)
 POST /me/avatar (multipart image validated, size cap, strip metadata) dan DELETE /me/avatar mengembalikan owner-only avatar metadata atau removal acknowledgement. Server membuat private object key; tidak return public URL, tidak log foto. GET /admin/users, POST /admin/users/{id}/status; GET /admin/verifications, POST /admin/verifications/{id}/decision; GET /admin/moderation/reports, POST /admin/moderation/reports/{id}/decision; GET /admin/audit; GET/PATCH /admin/settings. Semua admin calls memerlukan permission eksplisit, keputusan mutasi reason required, audit metadata, no clinical projection. Moderator permission terpisah: admin + moderation.review; tidak ada role login keempat. Validator clinical tidak diwarisi dari admin. API contract draft, tests pending.
 
 Kontrak mesin tetap 45 operasi. Route UI admin adalah 10 destinasi, bukan endpoint baru. Dashboard menghitung hanya data berizin yang benar-benar tersedia; kalau tidak ada count/total server, tampilkan jumlah dimuat, bukan klaim agregat.

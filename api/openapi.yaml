@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Calma API — draft
-  version: 0.2.0
+  version: 0.4.0
   description: Development contract only. Clinical activation locked, no deployment.
 servers:
 - url: /v1
@@ -127,8 +127,10 @@ paths:
   /consents/{id}/revoke:
     post:
       operationId: post_consents_id_revoke
-      description: 'Role: student. Server checks ownership, assignment and consent
-        where applicable.'
+      description: >-
+        Student owner only. Revoke by consent ID, including after membership ends.
+        Retries keep the original revocation time. Missing and foreign IDs
+        return the same response. No actor or timestamp in the body.
       x-role: student
       responses:
         '200':
@@ -810,7 +812,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/List'
+                $ref: '#/components/schemas/CaseList'
         '401':
           description: Error 401
           content:
@@ -2781,16 +2783,75 @@ components:
       - message
       - request_id
       additionalProperties: false
+    CaseList:
+      allOf:
+      - $ref: '#/components/schemas/List'
+      - type: object
+        properties:
+          items:
+            type: array
+            items:
+              type: object
+              required: [id, status]
+              properties:
+                id: *id002
+                status:
+                  type: string
+                  enum: [requested, accepted, assessed, follow_up, closed]
+                consent_recipients:
+                  description: Current verified recipients for the student owner only.
+                  type: array
+                  items:
+                    type: object
+                    required: [grantee_id, membership_id]
+                    properties:
+                      grantee_id: *id002
+                      membership_id: *id002
+                    additionalProperties: false
     ConsentInput:
-      type: object
-      properties:
-        scope: *id001
-        grantee_id: *id002
-        policy_version: *id001
-      required:
-      - scope
-      - policy_version
-      additionalProperties: false
+      description: >-
+        Subject comes from the verified session. The server checks the current
+        policy version and the exact case membership before granting access.
+        A care.results grant without result_id covers only this membership's
+        assignments. Adding result_id explicitly shares one owned result under
+        the current base grant. Revoking that base invalidates its shares.
+      oneOf:
+      - type: object
+        properties:
+          case_id: *id002
+          grantee_id: *id002
+          membership_id: *id002
+          scope:
+            type: string
+            enum: [care, care.results, care.checkins]
+          policy_version:
+            type: string
+            pattern: '\S'
+        required: [case_id, grantee_id, membership_id, scope, policy_version]
+        additionalProperties: false
+      - type: object
+        properties:
+          case_id: *id002
+          grantee_id: *id002
+          membership_id: *id002
+          result_id: *id002
+          scope:
+            const: care.results
+          policy_version:
+            type: string
+            pattern: '\S'
+        required: [case_id, grantee_id, membership_id, result_id, scope, policy_version]
+        additionalProperties: false
+      - type: object
+        properties:
+          scope:
+            type: string
+            enum: [lumi.chat, lumi.checkins, lumi.diary]
+          policy_version:
+            type: string
+            pattern: '\S'
+        required: [scope, policy_version]
+        additionalProperties: false
     Checkin:
       type: object
       properties:
@@ -2837,20 +2898,22 @@ components:
       - text
       additionalProperties: false
     AssessmentStart:
-      type: object
-      properties:
-        instrument_code:
-          type: string
-          enum:
-          - SRQ-20
-          - PHQ-9
-          - GAD-7
-          - PSS-10
-          - ISI
-        assignment_id: *id002
-      required:
-      - instrument_code
-      additionalProperties: false
+      description: Request shape only. All clinical instruments remain locked.
+      oneOf:
+      - type: object
+        properties:
+          instrument_code:
+            const: SRQ-20
+        required: [instrument_code]
+        additionalProperties: false
+      - type: object
+        properties:
+          instrument_code:
+            type: string
+            enum: [PHQ-9, GAD-7, PSS-10, ISI]
+          assignment_id: *id002
+        required: [instrument_code, assignment_id]
+        additionalProperties: false
     Answers:
       type: object
       properties:
@@ -2941,7 +3004,10 @@ components:
       type: object
       properties:
         reason: *id001
-        share_result_id: *id002
+        share_result_id:
+          type: string
+          format: uuid
+          description: Reference only. Requires a separate explicit result grant for sharing.
       required:
       - reason
       additionalProperties: false
@@ -3040,9 +3106,15 @@ components:
     Report:
       type: object
       properties:
+        target_type:
+          type: string
+          enum: [post, comment]
         target_id: *id002
-        reason: *id001
+        reason:
+          type: string
+          pattern: '\S'
       required:
+      - target_type
       - target_id
       - reason
       additionalProperties: false

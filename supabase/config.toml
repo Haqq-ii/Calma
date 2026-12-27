@@ -1,0 +1,5 @@
+project_id = "calma-test"
+
+[functions.calma]
+# Auth /user and PostgREST both verify the same user JWT, including asymmetric JWTs.
+verify_jwt = false
