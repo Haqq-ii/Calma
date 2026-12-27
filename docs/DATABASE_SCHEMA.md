@@ -19,6 +19,12 @@ Status: model starter PostgreSQL; belum diaplikasikan pada database nyata. Lihat
 ## Relasi dan batas akses
 Satu student → banyak case dan check-in. Satu case → members, facts, diagnosis, rekomendasi, assignment, plan. Satu assignment → maksimal satu assessment selesai; assessment → banyak answers, satu result final per versi. Rujuk version IDs bukan versi terkini. Pseudonim komunitas tidak ditautkan di payload publik.
 Backend memeriksa owner, role, case_members aktif, consent per sumber dan scope sebelum membaca atau membagi. Admin tidak punya akses konten klinis default; moderator hanya community. Revocation menghentikan akses berikutnya, tidak menghapus audit sah; retensi/penghapusan diputuskan lewat SOP. Data AI hanya scope yang aktif. Setiap akses klinis tercatat minimal tanpa isi catatan.
+## Foundation 4A.2 · Riwayat dan hak akses
+
+Migrasi keempat menambahkan PK `case_members.membership_id`. Indeks unik parsial membatasi satu periode terbuka per pasangan kasus dan psikolog. Setelah pencabutan, buat baris penugasan baru. Pertahankan baris lama. FK gabungan mengikat jadwal, penugasan instrumen dan consent personal pada periode, kasus dan psikolog yang sama. Consent lama tetap menjadi riwayat dan tidak berlaku pada periode baru. Pemilik dapat mencabutnya melalui fungsi privat `revoke_consent`.
+
+Kontrak [API v0.3](API_SPECIFICATION.md) membedakan izin personal dan LUMI serta target laporan. Lihat [rancangan hak minimum dan audit](reports/PHASE_04A_02_REPORT.md) sebelum menghubungkan backend. Klien dan service_role tetap tidak menerima akses tabel Calma.
+
 ## SQL
 schema.sql memberi tabel dan constraint dasar, RLS default deny untuk API client. Belum ada kebijakan client-side verbatim atau migration deployment; service server harus mengotorisasi semua query. Seed hanya untuk instance dev khusus dan UUID akun synth yang disiapkan di Auth; gunakan transaksi, jangan jalankan pada produksi.
 
