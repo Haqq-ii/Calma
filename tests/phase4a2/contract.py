@@ -48,6 +48,18 @@ class Contract(unittest.TestCase):
                       dict(grantee_id="invalid"), dict(scope="care.diary")):
             self.check("ConsentInput", dict(CASE, scope="care") | extra, False)
 
+    def test_explicit_result_share(self):
+        share = dict(CASE, scope="care.results", result_id=str(UUID(int=4)))
+        self.check("ConsentInput", share)
+        for key in CASE:
+            self.check("ConsentInput", {k: v for k, v in share.items() if k != key}, False)
+        for scope in ("care", "care.checkins", "lumi.chat"):
+            self.check("ConsentInput", dict(share, scope=scope), False)
+        self.check("ConsentInput", dict(share, result_id="invalid"), False)
+        self.check("ConsentInput", dict(share, parent_consent_id=CASE["case_id"]), False)
+        self.check("CaseRequest", dict(reason="DEMO", share_result_id=share["result_id"]))
+        self.check("CaseRequest", dict(reason="DEMO", share_result_id="invalid"), False)
+
     def test_lumi_grant(self):
         for scope in ("lumi.chat", "lumi.checkins", "lumi.diary"):
             grant = dict(scope=scope, policy_version="v1")

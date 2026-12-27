@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Calma API — draft
-  version: 0.3.0
+  version: 0.4.0
   description: Development contract only. Clinical activation locked, no deployment.
 servers:
 - url: /v1
@@ -2812,6 +2812,9 @@ components:
       description: >-
         Subject comes from the verified session. The server checks the current
         policy version and the exact case membership before granting access.
+        A care.results grant without result_id covers only this membership's
+        assignments. Adding result_id explicitly shares one owned result under
+        the current base grant. Revoking that base invalidates its shares.
       oneOf:
       - type: object
         properties:
@@ -2825,6 +2828,19 @@ components:
             type: string
             pattern: '\S'
         required: [case_id, grantee_id, membership_id, scope, policy_version]
+        additionalProperties: false
+      - type: object
+        properties:
+          case_id: *id002
+          grantee_id: *id002
+          membership_id: *id002
+          result_id: *id002
+          scope:
+            const: care.results
+          policy_version:
+            type: string
+            pattern: '\S'
+        required: [case_id, grantee_id, membership_id, result_id, scope, policy_version]
         additionalProperties: false
       - type: object
         properties:
@@ -2988,7 +3004,10 @@ components:
       type: object
       properties:
         reason: *id001
-        share_result_id: *id002
+        share_result_id:
+          type: string
+          format: uuid
+          description: Reference only. Requires a separate explicit result grant for sharing.
       required:
       - reason
       additionalProperties: false
