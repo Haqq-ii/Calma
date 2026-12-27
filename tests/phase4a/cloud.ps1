@@ -16,7 +16,11 @@ try {
   $env:PGPASSWORD=Read-CalmaLocal 'Password database test'
   $env:CALMA_TEST_PUBLIC=Read-CalmaLocal 'Publishable key test'
   $env:CALMA_TEST_OPERATOR=Read-CalmaLocal 'Secret key test (operator only)'
-  & node "$PSScriptRoot\cloud.mjs"
+  if ($args.Count -eq 1 -and $args[0] -ceq '--hosted') {
+    & node "$PSScriptRoot\cloud.mjs" --hosted
+  } elseif (!$args.Count) {
+    & node "$PSScriptRoot\cloud.mjs"
+  } else {throw 'Unknown mode'}
   if($LASTEXITCODE){throw 'Test failed'}
 } finally {
   Remove-Item Env:PGPASSWORD,Env:CALMA_TEST_PUBLIC,Env:CALMA_TEST_OPERATOR,Env:CALMA_TEST_REF -ErrorAction SilentlyContinue

@@ -1,7 +1,8 @@
-// Reference adapter for the Supabase Auth SDK. Pass a test-scoped client.
+// Reference adapter for the Supabase Auth SDK. Pin the client to its environment.
 // The SDK owns session persistence and refresh. Resolve the role via GET /me.
-export function authContract(client) {
-  if (client.supabaseUrl?.replace(/\/$/, '') !== 'https://cgsjvybwtfngxdjgzaij.supabase.co') {
+export function authContract(client, environment = 'test') {
+  const urls = {test:'https://cgsjvybwtfngxdjgzaij.supabase.co',dev:'https://oxyatnulauoqmrflinjk.supabase.co'}
+  if (!Object.hasOwn(urls,environment) || client.supabaseUrl?.replace(/\/$/, '') !== urls[environment]) {
     throw new Error('Unexpected project')
   }
   const auth = client.auth

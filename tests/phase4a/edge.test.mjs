@@ -1,7 +1,7 @@
 import {authContract} from '../../api/auth.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {makeHandler,origin} from '../../supabase/functions/calma/handler.mjs'
+import {makeHandler,origin,projects} from '../../supabase/functions/calma/handler.mjs'
 
 const uid=crypto.randomUUID()
 const key='sb_publishable_' + crypto.randomUUID()
@@ -31,7 +31,7 @@ test('Auth rejection never reaches RPC',async()=>{
 for(const [field,value] of Object.entries({exp:0,iss:'other',sub:crypto.randomUUID(),role:'admin',aud:'anon'})){
   test('deny wrong '+field,async()=>{
     const t=setup();assert.equal((await t.send('/me',makeToken({[field]:value}))).status,401)
-    assert.equal(t.calls.length,1)
+    assert.equal(t.calls.length,field === "sub" ? 1 : 0)
   })
 }
 test('owner identity never forwarded as argument',async()=>{
@@ -67,4 +67,23 @@ test('login has no role picker, session calls delegated to Auth',()=>{
   assert.deepEqual(api.login(input),['email','password'])
   assert.equal(api.refresh(),true)
   assert.equal(api.logout(),'local')
+})
+
+for (const env of ['test','dev']) test('pinned project '+env,async()=>{
+  const base=projects[env], other=projects[env==='dev'?'test':'dev']
+  const calls=[]
+  const transport=async url=>{
+    calls.push(url)
+    return Response.json(url.endsWith('/user')?{id:uid,email_confirmed_at:'ok'}:{status:200,request_id:uid,data:{}})
+  }
+  assert.throws(()=>makeHandler(other,key,transport,env))
+  assert.throws(()=>authContract({supabaseUrl:other},env))
+  const handle=makeHandler(base,key,transport,env)
+  const invoke=iss=>handle(new Request(base+'/functions/v1/calma/v1/me',{
+    headers:{authorization:'Bearer '+makeToken({iss:iss+'/auth/v1'})}
+  }))
+  assert.equal((await invoke(other)).status,401)
+  assert.equal(calls.length,0)
+  assert.equal((await invoke(base)).status,200)
+  assert.deepEqual(calls,[base+'/auth/v1/user',base+'/rest/v1/rpc/calma_access'])
 })

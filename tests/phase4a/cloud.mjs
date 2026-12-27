@@ -55,6 +55,103 @@ async function create(n) {
   ok(login.status===200&&login.data.user.id===id&&!!login.data.access_token,'login_'+n)
   return {id,token:login.data.access_token}
 }
+function setupCase(s,p,a,boss){
+  // Only a synthetic policy on this isolated project. Never overwrite an approved policy.
+  const cid=randomUUID(),mid=randomUUID()
+  stage='synthetic case'
+  const setup=query(`begin;
+    insert into calma_gateway.policies values ('care','test-4a-v1'),('lumi','test-4a-v1') on conflict do nothing;
+    insert into role_permission_grants(subject_id,permission,granted_by)
+      values('${a.id}','admin.credentials','${boss.id}');
+    insert into professional_verifications(id,profile_id) values('${cid}','${p.id}');
+    insert into operational_decisions(actor_id,target_type,target_reference,action,reason,request_id)
+      values('${a.id}','verification','${cid}','approved','SYNTHETIC','${cid}');
+    update professional_verifications v set status='approved',reviewed_at=now(),
+      decision_reason=d.reason,reviewed_by=d.actor_id,decision_id=d.id
+      from operational_decisions d where d.target_reference='${cid}' and v.id='${cid}';
+    insert into care_cases(id,student_id,reason) values('${cid}','${s.id}','SYNTHETIC');
+    insert into case_members(case_id,psychologist_id,membership_id)
+      values('${cid}','${p.id}','${mid}');
+    select count(*) from calma_gateway.policies where version='test-4a-v1';
+    commit;`)
+  ok(setup==='2','test_policy')
+  return {cid,mid}
+}
+async function signup() {
+  const email='calma-qa-'+randomUUID()+'@example.com',password=randomUUID()+'!Aa8'
+  const link=await http('/auth/v1/admin/generate_link',operator,{
+    type:'signup',email,password,data:{calma_student:true,display_name:'SYNTHETIC',role:'admin'}
+  })
+  ok(link.status===200&&!!link.data?.hashed_token,'signup_link_'+link.status)
+  const id=uuid(link.data.id)
+  accounts.push(id)
+  ok(query(`select count(*) from profiles where id='${id}'`)==='0','no_profile_before_confirmation')
+  const confirmation=await http('/auth/v1/verify',api,{type:'signup',token_hash:link.data.hashed_token})
+  ok(confirmation.status===200 && confirmation.data.user.id===id &&
+    !!confirmation.data.user.email_confirmed_at,'confirm_'+confirmation.status)
+  const login=await http('/auth/v1/token?grant_type=password',api,{email,password})
+  ok(login.status===200&&login.data.user.id===id,'student_password_login')
+  const fresh=await http('/auth/v1/token?grant_type=refresh_token',api,{refresh_token:login.data.refresh_token})
+  ok(fresh.status===200&&fresh.data.user.id===id&&!!fresh.data.access_token,'refresh_'+fresh.status)
+  return {id,token:fresh.data.access_token,refresh:fresh.data.refresh_token}
+}
+
+async function hostedChecks(){
+  const base=origin+'/functions/v1/calma/v1/'
+  const receipts=[]
+  async function edge(token,path,status,body) {
+    const resource=path.split('/')[0]
+    stage='hosted_'+resource
+    const res=await fetch(base+path,{method:resource==='consents'?'POST':'GET',
+      headers:{apikey:api,Authorization:'Bearer '+token,'content-type':'application/json'},
+      redirect:'error',signal:AbortSignal.timeout(20000),body:body&&JSON.stringify(body)})
+    ok(res.status===status&&res.headers.get('cache-control')?.includes('no-store'),
+      'hosted_'+resource+'_'+res.status+'_expected_'+status)
+    if(status!==401) receipts.push(uuid(res.headers.get('x-request-id')))
+    return res.json()
+  }
+  await edge('invalid','me',401)
+  const s=await signup()
+  const me=await edge(s.token,'me',200)
+  ok(me.id===s.id&&me.role==='student','confirmed_student_only')
+  const o=await create(1),p=await create(2),a=await create(4),boss=await create(5)
+  stage='hosted_provision'
+  query(`begin;
+    select calma_gateway.provision_staff('${p.id}','psychologist','Demo P',gen_random_uuid());
+    select calma_gateway.provision_staff('${a.id}','admin','Demo A',gen_random_uuid());
+    select calma_gateway.provision_staff('${boss.id}','admin','Demo Operator',gen_random_uuid());
+    commit;`)
+  for(const [user,role] of [[o,'student'],[p,'psychologist'],[a,'admin']]){
+    const own=await edge(user.token,'me',200)
+    ok(own.role===role&&own.id===user.id,'identity_'+role)
+  }
+  await edge(s.token+'x','me',401)
+  await edge(a.token,'cases',403)
+  await edge(p.token,'cases',403)
+  const {cid,mid}=setupCase(s,p,a,boss)
+  try {
+    const cases=async user=>(await edge(user.token,'cases',200)).items
+    const owned=(await cases(s)).find(item=>item.id===cid)
+    ok(owned?.consent_recipients.some(x=>x.grantee_id===p.id&&x.membership_id===mid),'recipient')
+    ok(!(await cases(o)).some(c=>c.id===cid)&&!(await cases(p)).some(c=>c.id===cid),'isolated')
+    const grant={case_id:cid,grantee_id:p.id,membership_id:mid,scope:'care',policy_version:'test-4a-v1'}
+    await edge(o.token,'consents',403,grant)
+    const consent=uuid((await edge(s.token,'consents',200,grant)).id)
+    ok((await cases(p)).some(c=>c.id===cid),'authorized')
+    const path='consents/'+consent+'/revoke'
+    await edge(o.token,path,404)
+    await edge(a.token,path,403)
+    ok((await edge(s.token,path,200)).status==='revoked','revoke_confirmed')
+    ok(!(await cases(p)).some(c=>c.id===cid),'revocation_effective')
+    const ids=receipts.map(x=>"'"+x+"'").join(',')
+    ok(query(`select count(*)=${receipts.length} and count(distinct decision)=2 from access_audit
+      where request_id in (${ids}) and action like 'foundation.%'`)==='t','request_audit')
+    const logout=await http('/auth/v1/logout?scope=local',api,null,s.token,'POST')
+    ok([200,204].includes(logout.status),'logout_'+logout.status)
+    const after=await http('/auth/v1/token?grant_type=refresh_token',api,{refresh_token:s.refresh})
+    ok([400,401,403].includes(after.status),'revoked_refresh_'+after.status)
+  } finally {query(`update care_cases set status='closed' where id='${cid}'`)}
+}
 async function main() {
   if(origin!=='https://'+ref+'.supabase.co'||process.env.CALMA_TEST_REF!==ref||
      !api?.startsWith('sb_publishable_')||!operator?.startsWith('sb_secret_')||
@@ -62,6 +159,7 @@ async function main() {
   const versions=Array.from({length:7},(_,i)=>'20261227000'+(i+1)+'00').join(',')
   ok(query("select string_agg(version,',' order by version) from supabase_migrations.schema_migrations")===versions,'seven_versions')
   ok(query("select count(*) from instrument_versions where status='active' union all select count(*) from rule_versions where status='active'").replaceAll('\r','')==='0\n0','locks')
+  if(process.argv.includes('--hosted'))return hostedChecks()
   const tmp=mkdtempSync(join(tmpdir(),'calma-schema-'))
   try {
     const f=join(tmp,'schema.dump')
@@ -102,25 +200,7 @@ async function main() {
   ok([401,403].includes((await http('/rest/v1/rpc/calma_access',api,{op:'me',payload:{}})).status),'no_anon_rpc')
   const attack=await http('/rest/v1/rpc/calma_access',api,{op:'me',payload:{role:'admin'}},s.token)
   ok(attack.data?.status===422,'no_role_input')
-  // Only a synthetic policy on this isolated project. Never overwrite an approved policy.
-  const cid=randomUUID(),mid=randomUUID()
-  stage='synthetic case'
-  const setup=query(`begin;
-    insert into calma_gateway.policies values ('care','test-4a-v1'),('lumi','test-4a-v1') on conflict do nothing;
-    insert into role_permission_grants(subject_id,permission,granted_by)
-      values('${a.id}','admin.credentials','${boss.id}');
-    insert into professional_verifications(id,profile_id) values('${cid}','${p.id}');
-    insert into operational_decisions(actor_id,target_type,target_reference,action,reason,request_id)
-      values('${a.id}','verification','${cid}','approved','SYNTHETIC','${cid}');
-    update professional_verifications v set status='approved',reviewed_at=now(),
-      decision_reason=d.reason,reviewed_by=d.actor_id,decision_id=d.id
-      from operational_decisions d where d.target_reference='${cid}' and v.id='${cid}';
-    insert into care_cases(id,student_id,reason) values('${cid}','${s.id}','SYNTHETIC');
-    insert into case_members(case_id,psychologist_id,membership_id)
-      values('${cid}','${p.id}','${mid}');
-    select count(*) from calma_gateway.policies where version='test-4a-v1';
-    commit;`)
-  ok(setup==='2','test_policy')
+  const {cid,mid}=setupCase(s,p,a,boss)
   const visible=async user=>(await call(user,'cases',200)).items.some(c=>c.id===cid)
   ok(await visible(s)&&!await visible(o)&&!await visible(p),'initial_isolation')
   const grant={case_id:cid,grantee_id:p.id,membership_id:mid,scope:'care',policy_version:'test-4a-v1'}

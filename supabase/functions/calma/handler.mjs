@@ -1,5 +1,9 @@
 // Shared by the Deno entry point and Node's integration runner. No secret key.
-export const origin = "https://cgsjvybwtfngxdjgzaij.supabase.co";
+export const projects = Object.freeze({
+  test: "https://cgsjvybwtfngxdjgzaij.supabase.co",
+  dev: "https://oxyatnulauoqmrflinjk.supabase.co",
+});
+export const origin = projects.test;
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 const errors = {
   401: "unauthorized", 403: "forbidden", 404: "not_found",
@@ -16,21 +20,21 @@ function route(method, path) {
   return id && uuid.test(id) ? { op: "revoke", id } : null;
 }
 
-// Parse only after Auth validates this same bearer. The RPC verifies it independently.
-function verifiedSubject(token, user) {
+// This check only rejects misrouted tokens. It never authenticates a caller.
+// Auth /user and the PostgREST RPC must both verify the same bearer.
+function routedSubject(token, project) {
   try {
     const part = token.split(".")[1].replaceAll("-", "+").replaceAll("_", "/");
     const claims = JSON.parse(atob(part.padEnd(Math.ceil(part.length / 4) * 4, "=")));
-    return uuid.test(user.id) && claims.sub === user.id && !user.is_anonymous &&
-      !!user.email_confirmed_at && claims.role === "authenticated" &&
-      claims.iss === origin + "/auth/v1" && claims.aud === "authenticated" &&
-      Number.isSafeInteger(claims.exp) && claims.exp > Date.now() / 1000;
+    return uuid.test(claims.sub) && claims.role === "authenticated" &&
+      claims.iss === project + "/auth/v1" && claims.aud === "authenticated" &&
+      Number.isSafeInteger(claims.exp) && claims.exp > Date.now() / 1000 && claims.sub;
   } catch { return false; }
 }
 
-export function makeHandler(project, publishable, transport = fetch) {
-  if (project !== origin || !publishable?.startsWith("sb_publishable_")) {
-    throw new Error("Invalid test project or publishable configuration");
+export function makeHandler(project, publishable, transport = fetch, environment = "test") {
+  if (!Object.hasOwn(projects, environment) || project !== projects[environment] || !publishable?.startsWith("sb_publishable_")) {
+    throw new Error("Invalid project or publishable configuration");
   }
   return async request => {
     let requestId = crypto.randomUUID();
@@ -46,14 +50,17 @@ export function makeHandler(project, publishable, transport = fetch) {
       if (!action || url.search) return reply(404);
       const auth = request.headers.get("authorization") || "";
       if (!/^Bearer [\w-]+\.[\w-]+\.[\w-]+$/.test(auth) || auth.length > 8192) return reply(401);
-      const call = (path, body) => transport(origin + path, {
+      const subject = routedSubject(auth.slice(7), project);
+      if (!subject) return reply(401);
+      const call = (path, body) => transport(project + path, {
         method: body ? "POST" : "GET", redirect: "error", signal: AbortSignal.timeout(8000),
         headers: { apikey: publishable, Authorization: auth, "content-type": "application/json" },
         body: body && JSON.stringify(body),
       });
       const who = await call("/auth/v1/user");
       if (!who.ok) return reply(who.status === 429 ? 429 : who.status >= 500 ? 503 : 401);
-      if (!verifiedSubject(auth.slice(7), await who.json())) return reply(401);
+      const user = await who.json();
+      if (user.id !== subject || user.is_anonymous || !user.email_confirmed_at) return reply(401);
       let payload = action.id ? { id: action.id } : {};
       if (action.op === "grant") {
         if (request.headers.get("content-type")?.split(";")[0] !== "application/json") return reply(422);

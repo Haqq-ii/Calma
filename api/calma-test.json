@@ -6,7 +6,7 @@
   "edge_path": "/functions/v1/calma/v1",
   "publishable_key_variable": "CALMA_PUBLISHABLE_KEY",
   "api_contract": "0.4.0",
-  "edge_deployed": false,
+  "edge_deployed": true,
   "enabled_operations": [
     "get_me",
     "get_cases",
