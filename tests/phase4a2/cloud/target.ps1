@@ -33,7 +33,9 @@ $expected = @(
     '20261227000200_calma_authorization.sql'
     '20261227000300_calma_integrity.sql'
     '20261227000400_calma_membership_consent.sql'
-    '20261227000500_calma_period_security.sql'
+    '20261227000500_calma_period_security.sql',
+    '20261227000600_calma_identity_gateway.sql',
+    '20261227000700_calma_verified_claims.sql'
 )
 $migrations = Join-Path $root 'supabase/migrations'
 $actual = @(Get-ChildItem -LiteralPath $migrations -File -Force |

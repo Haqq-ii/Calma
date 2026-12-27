@@ -1,5 +1,7 @@
 # Prosedur operator · Calma 4A.2 di Supabase Free
 
+> Catatan historis untuk 001–005. Validator sekarang memeriksa tujuh berkas sampai 007. Jangan mengulang penerapan di bawah. Setelah 006, policy RLS khusus role internal dan RPC terbatas memang diharapkan. Gunakan [prosedur 4A](../../../supabase/functions/README.md) dan [laporan akhir](../../../docs/reports/PHASE_04A_FINAL_REPORT.md) untuk kondisi terbaru.
+
 **Hanya untuk `calma-test`.** Persiapan ini tidak memberikan izin untuk terhubung, melakukan dry run, menulis data atau menjalankan migrasi. Jangan memakai contoh target dalam laporan lama. Project `calma-dev` dengan ref `oxyatnulauoqmrflinjk` dilarang pada setiap langkah.
 
 ## 1. Identitas dan akses
