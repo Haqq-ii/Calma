@@ -1,5 +1,7 @@
 package com.fantasticefive.calma.navigation
 
+import com.fantasticefive.calma.feature.auth.ui.demoMode
+import com.fantasticefive.calma.feature.auth.ui.message
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -36,7 +38,7 @@ fun CalmaNavHost(model: AuthViewModel) {
             BackHandler { help = false }
             SafetyScreen { help = false }
         } else {
-            SplashScreen(model::restore, { help = true }, restoring = true, failed = state.issue != null)
+            SplashScreen(model::restore, { help = true }, restoring = true, error = state.issue?.message, clear = { model.logout() })
         }
         return
     }
@@ -127,7 +129,7 @@ private fun NavGraphBuilder.authGraph(actions: Actions, pending: Boolean, return
             }
             form<Route.Login>(Form.Login, actions)
             form<Route.Register>(Form.Register, actions)
-            form<Route.ResetPassword>(Form.Reset, actions)
+            if (demoMode) form<Route.ResetPassword>(Form.Reset, actions)
         }
     }
 }

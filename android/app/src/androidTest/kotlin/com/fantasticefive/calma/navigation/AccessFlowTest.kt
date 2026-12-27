@@ -11,6 +11,11 @@ import org.junit.Test
 import java.util.UUID
 
 class AccessFlowTest {
+    @org.junit.Before
+    fun demoOnly() {
+        org.junit.Assume.assumeTrue(com.fantasticefive.calma.BuildConfig.CALMA_MODE == "demo")
+    }
+
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
     private fun await(matcher: SemanticsMatcher) {

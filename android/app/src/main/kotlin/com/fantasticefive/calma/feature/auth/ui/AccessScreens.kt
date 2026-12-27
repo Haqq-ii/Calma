@@ -57,7 +57,7 @@ internal fun AccessPage(
 }
 
 @Composable
-internal fun SplashScreen(onStart: () -> Unit, safety: () -> Unit, restoring: Boolean = false, failed: Boolean = false) {
+internal fun SplashScreen(onStart: () -> Unit, safety: () -> Unit, restoring: Boolean = false, error: String? = null, clear: (() -> Unit)? = null) {
     var info by rememberSaveable { mutableStateOf(false) }
     AccessPage(safety = safety) {
         Column(
@@ -71,10 +71,13 @@ internal fun SplashScreen(onStart: () -> Unit, safety: () -> Unit, restoring: Bo
             Image(painterResource(R.drawable.calma_wordmark), "Calma", Modifier.width(Space.wordmark * 1.8f))
             Text("Kenali dirimu, selangkah demi\nselangkah.", textAlign = TextAlign.Center)
             Lumi(LumiExpression.Menyapa, Modifier.size(Space.mascot + Space.lg))
-            Text("Mode demo · Data simulasi", style = MaterialTheme.typography.labelMedium)
+            Text(if (demoMode) "Mode demo · Data simulasi" else "$modeLabel · Hanya data sintetis", style = MaterialTheme.typography.labelMedium)
         }
         when {
-            failed -> ErrorState("Sesi demo tidak dapat dibuka.", onStart)
+            error != null -> {
+                ErrorState(error, onStart)
+                if (clear != null) TextButton(clear) { Text("Hapus sesi di perangkat") }
+            }
             restoring -> LoadingState()
             else -> CalmaButton("Mulai", onStart, Modifier.fillMaxWidth())
         }
@@ -113,7 +116,7 @@ internal fun OnboardingScreen(login: () -> Unit, register: () -> Unit, safety: (
                     .background(if (active) Ocean.primary else Ocean.mist, Corners.pill))
             }
             Spacer(Modifier.weight(1f))
-            Text("Demo", style = MaterialTheme.typography.labelSmall)
+            Text(modeLabel, style = MaterialTheme.typography.labelSmall)
         }
         Text(page.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
         CalmaCard(style = CardStyle.Hero) {
@@ -141,7 +144,7 @@ internal fun SafetyScreen(back: () -> Unit) {
             FeedbackTone.Error, Modifier.fillMaxWidth(),
         )
         Text("Tidak perlu menunggu skor. Calma bukan layanan darurat dan tidak menyediakan pemantauan 24 jam.")
-        Text("Mode demo · Pencarian psikolog belum tersedia.")
+        Text("$modeLabel · Pencarian psikolog belum tersedia.")
         CalmaButton("Kembali", back, Modifier.fillMaxWidth(), ButtonStyle.Outlined)
     }
 }

@@ -15,6 +15,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fantasticefive.calma.core.designsystem.*
 import com.fantasticefive.calma.feature.auth.ui.message
+import com.fantasticefive.calma.feature.auth.ui.demoMode
+import com.fantasticefive.calma.feature.auth.ui.modeLabel
 
 private val CalmaRole.roots: List<Route>
     get() = when (this) {
@@ -75,11 +77,11 @@ private fun Body(role: CalmaRole, route: Route, title: String, actions: Actions,
                 CalmaIconButton("Kembali", actions::back) { Text("←", style = MaterialTheme.typography.headlineMedium) }
             }
             Text(title, Modifier.testTag("page").semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
-            Text("Demo · $roleName", style = MaterialTheme.typography.labelMedium)
+            Text("$modeLabel · $roleName", style = MaterialTheme.typography.labelMedium)
             if (profile) {
                 CalmaCard {
-                    Text("Akun simulasi", style = MaterialTheme.typography.titleMedium)
-                    Text("Sesi hanya berlaku di perangkat ini.")
+                    Text(if (demoMode) "Akun simulasi" else "Akun pengembangan", style = MaterialTheme.typography.titleMedium)
+                    Text(if (demoMode) "Sesi hanya berlaku di perangkat ini." else "Keluar akan menghapus sesi di perangkat ini.")
                     ui.issue?.let { CalmaFeedback(it.message, FeedbackTone.Error) }
                     CalmaButton("Keluar", { confirm = true }, Modifier.fillMaxWidth(), loading = ui.busy)
                 }
@@ -112,7 +114,7 @@ private fun Body(role: CalmaRole, route: Route, title: String, actions: Actions,
         }
     }
     if (confirm) CalmaDialog(
-        "Keluar dari Calma?", "Sesi demo akan ditutup di perangkat ini.", "Ya, keluar",
+        "Keluar dari Calma?", if (demoMode) "Sesi demo akan ditutup di perangkat ini." else "Hapus sesi di perangkat ini?", "Ya, keluar",
         { confirm = false; actions.model.logout() }, { confirm = false },
     )
 }
