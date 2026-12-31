@@ -18,6 +18,7 @@
     <string name="ds_legend">Garis terputus saat tidak ada catatan.</string>
     <string name="ds_home">Home</string>
     <string name="ds_mind">Mind</string>
+    <string name="ds_explore">Explore</string>
     <string name="ds_space">Space</string>
     <string name="ds_dashboard">Dashboard</string>
     <string name="ds_patients">Pasien</string>

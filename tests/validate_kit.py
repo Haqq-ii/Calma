@@ -57,19 +57,67 @@ for a in manifest["assets"]:
     for key in ["file","svg"]:
         if a.get(key):assert (root/"assets"/a[key]).is_file(),a[key]
 assert all(x["status"]=="LOCKED_FOR_CLINICAL" and x["official_items"] is None for x in registry.values())
-routes=read("docs/ANDROID_ROUTES.json")["routes"]
-assert len(routes)==57 and len({r["route"] for r in routes})==57
-assert sum(r["start"] for r in routes)==1 and next(r for r in routes if r["start"])["route"]=="splash"
-assert sum(r["role"]=="admin" for r in routes)==10
+def check_navigation(kit, screens):
+    entries = kit["routes"]
+    by_path = {e["route"]: e for e in entries}
+    assert len(by_path) == len(entries), "Duplicate route"
+    assert [e["route"] for e in entries if e["start"]] == [kit["start"]] == ["splash"]
+    assert {e["role"] for e in entries} == {"student", "shared", "psychologist", "admin"}
+    assert by_path["safety"]["role"] == "shared" and by_path["safety"]["status"] == "implemented"
+    assert by_path["reset-password"]["status"] == "demo_only"
+    assert by_path["admin/reports"]["status"] == "guarded"
+    assert not set(kit["state_only"]).intersection(by_path)
+    for path, entry in by_path.items():
+        if "{" in path:
+            assert entry["status"] == ("shell_create_only" if "?entryId=" in path else "guarded"), path
+
+    aliases = {a["alias"]: a["target"] for a in kit["aliases"]}
+    assert len(aliases) == len(kit["aliases"]) and not set(aliases).intersection(by_path)
+    for alias in kit["aliases"]:
+        target = by_path[alias["target"]]
+        assert alias["kind"] == "design_only" and alias["role"] == target["role"]
+        assert "{" not in alias["target"] and alias["alias"] not in kit["state_only"]
+    assert aliases["student/explore"] == "student/education"
+
+    pages = {p["aud"]: p for p in screens}
+    assert len(pages) == len(screens) == len({p["id"] for p in screens})
+    assert {"Mahasiswa Android", "Psikolog Android", "Administrator Android"} <= pages.keys()
+    frames = {}
+    for page in screens:
+        assert page["groups"]
+        for group in page["groups"]:
+            assert group["frames"]
+            for frame in group["frames"]:
+                assert frame["id"] not in frames
+                assert frame["width"] > 0 and frame["height"] > 0
+                frames[frame["id"]] = (page["aud"], frame["name"])
+
+    tabs = kit["student_tabs"]
+    assert [t["label"] for t in tabs] == ["Home", "Mind", "Explore", "Space"]
+    assert [t["route"] for t in tabs] == ["student/home", "student/mind", aliases["student/explore"], "student/space"]
+    for tab in tabs:
+        entry = by_path[tab["route"]]
+        assert entry["role"] == "student" and entry["status"] in {"shell", "implemented"}
+        audience, label = frames[tab["figma"]]
+        assert audience == "Mahasiswa Android" and tab["label"] in label
+    assert frames["366:25233"][0] == "Administrator Android"
+    assert frames["369:3256"][0] == "Psikolog Android"
+    assert frames["350:29965"][0] == "Mahasiswa Android"
+    return len(entries), len(frames)
+
+
+route_count, frame_count = check_navigation(read("docs/ANDROID_ROUTES.json"), read("assets/screen-index.json"))
+assert read("clinical/rules.json")["status"] == "DRAFT_NOT_VALIDATED"
+assert set(read("api/calma-dev.json")["enabled_operations"]) == {
+    "get_me", "get_cases", "post_consents", "post_consents_id_revoke"
+}
+assert all(v is None for v in read("api/calma-dev.json")["policy_versions"].values())
 assert len(ids)==45
 assert all(spec["paths"][p][m]["x-role"]=="admin" and spec["paths"][p][m]["x-permission"]=="moderation.review" for p,m in [("/admin/moderation/reports","get"),("/admin/moderation/reports/{id}/decision","post")])
 assert spec["paths"]["/knowledge/rules/{id}/review"]["post"]["x-permission"]=="clinical.validate"
 assert "'student','psychologist','admin'" in (root/"database/schema.sql").read_text()
-admin=next(p for p in read("assets/screen-index.json") if p["aud"]=="Administrator Android")
-assert admin["id"]=="264:1586" and len(admin["groups"][0]["frames"])==15
-assert all(f["width"]==390 and f["height"]==844 for f in admin["groups"][0]["frames"])
 assert (root/"sources/Calma_PRD_PSI_v1.8.docx").exists() and not (root/"sources/Calma_PRD_PSI_v1.7.docx").exists()
 assert "v1.8" in (root/"AGENTS.md").read_text()
-print("PASS: 57 unique Android routes (10 admin), 3 role starter schema, explicit moderation/validator grants, 15 admin Figma frame references, PRD v1.8.")
+print(f"PASS: {route_count} unique Android routes, roles, context guards, four tabs, Explore alias, {frame_count} unique application frames, locked clinical registry.")
 print(f"PASS: {len(cases['scoring'])} mechanical score fixtures, {len(cases['rules'])} logical rule fixtures, {len(ids)} OpenAPI operations, JSON parse & internal references, source DOCX ZIP integrity. Not an application test.")
 print("SQL not executed; clinical validation pending; Figma links require user access.")

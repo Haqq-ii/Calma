@@ -53,13 +53,13 @@ fun CalmaTopBar(
         }
         if (onNotifications != null) {
             CalmaIconButton(stringResource(R.string.ds_notify), onNotifications) {
-                Image(painterResource(R.drawable.icon_bell), null, Modifier.size(Space.icon))
+                Image(painterResource(R.drawable.icon_bell), null, Modifier.size(Space.headerIcon))
             }
         }
         if (onNotifications != null && onProfile != null) Spacer(Modifier.width(Space.xs))
         if (onProfile != null) {
             CalmaIconButton(stringResource(R.string.ds_profile), onProfile, soft = true) {
-                Image(painterResource(R.drawable.icon_profile), null, Modifier.size(Space.icon))
+                Image(painterResource(R.drawable.icon_profile), null, Modifier.size(Space.headerIcon))
             }
         }
         trailing()
@@ -69,6 +69,7 @@ fun CalmaTopBar(
 enum class CapsuleItem(val title: Int, val image: Int) {
     Home(R.string.ds_home, R.drawable.nav_home),
     Mind(R.string.ds_mind, R.drawable.nav_mind),
+    Explore(R.string.ds_explore, R.drawable.nav_explore),
     SpaceTab(R.string.ds_space, R.drawable.nav_space),
     Dashboard(R.string.ds_dashboard, R.drawable.nav_dashboard),
     Patients(R.string.ds_patients, R.drawable.nav_patients),
@@ -80,7 +81,7 @@ enum class CapsuleItem(val title: Int, val image: Int) {
 
 val CalmaRole.tabs: List<CapsuleItem>
     get() = when (this) {
-        CalmaRole.Student -> listOf(CapsuleItem.Home, CapsuleItem.Mind, CapsuleItem.SpaceTab)
+        CalmaRole.Student -> listOf(CapsuleItem.Home, CapsuleItem.Mind, CapsuleItem.Explore, CapsuleItem.SpaceTab)
         CalmaRole.Psychologist -> listOf(CapsuleItem.Dashboard, CapsuleItem.Patients, CapsuleItem.Schedule)
         CalmaRole.Admin -> listOf(CapsuleItem.AdminHome, CapsuleItem.Users, CapsuleItem.Manage)
     }
@@ -93,7 +94,7 @@ fun CalmaCapsuleLayout(
     content: @Composable (bottomPadding: androidx.compose.ui.unit.Dp) -> Unit,
 ) {
     val layer = rememberGraphicsLayer()
-    val frosted = role != CalmaRole.Admin && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val frosted = role != CalmaRole.Admin && selected != CapsuleItem.Explore && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     var origin by remember { mutableStateOf(Offset.Zero) }
     var bottom by remember { mutableIntStateOf(0) }
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -137,11 +138,16 @@ fun CalmaCapsule(
     val items = role.tabs
     require(selected in items)
     val admin = role == CalmaRole.Admin
+    val student = role == CalmaRole.Student
     val border = if (admin) Ocean.cardBorder else Ocean.surface.copy(alpha = .95f)
-    val fill = if (admin) Ocean.cardPrimary else Ocean.surface.copy(alpha = .88f)
+    val fill = when {
+        admin -> Ocean.cardPrimary
+        selected == CapsuleItem.Explore -> Ocean.surface
+        else -> Ocean.surface.copy(alpha = .88f)
+    }
     val shadow = Shadow(
         radius = if (admin) Space.cardBlur else Space.capsuleBlur,
-        offset = DpOffset(0.dp, Space.navInset),
+        offset = DpOffset(0.dp, if (admin) Space.xxs else Space.navInset),
         color = if (admin) Ocean.primary.copy(alpha = .12f) else Ocean.ink.copy(alpha = .13f),
     )
     Box(modifier.widthIn(max = Space.navMax).fillMaxWidth()
@@ -149,13 +155,15 @@ fun CalmaCapsule(
         backdrop()
         Row(
             Modifier.fillMaxWidth().background(fill).border(Space.hairline, border, Corners.pill)
-                .padding(Space.navInset).selectableGroup(),
+                .padding(horizontal = if (student) Space.navHorizontal else Space.navInset, vertical = Space.navInset)
+                .selectableGroup(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Space.xxs),
+            horizontalArrangement = Arrangement.spacedBy(if (admin) Space.micro else Space.xxs),
         ) {
             items.forEach { item ->
                 val active = selected == item
                 val tint = when {
+                    student -> Ocean.primary
                     !admin -> Ocean.ink
                     active -> Ocean.surface
                     else -> Ocean.adminText
@@ -169,15 +177,16 @@ fun CalmaCapsule(
                     tween(if (LocalReducedMotion.current) 0 else CalmMotion.feedback), label = "capsule",
                 )
                 Column(
-                    Modifier.weight(1f).clip(Corners.pill).background(background)
+                    Modifier.weight(1f).clip(if (student) Corners.studentTab else Corners.pill).background(background)
                         .selectable(active, role = Role.Tab, onClick = { onSelect(item) })
                         .heightIn(min = if (admin) Space.button else Space.navCell)
                         .padding(Space.xxs),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(Space.micro, Alignment.CenterVertically),
+                    verticalArrangement = Arrangement.spacedBy(if (student) Space.navGap else Space.micro, Alignment.CenterVertically),
                 ) {
                     Icon(painterResource(item.image), null, Modifier.size(if (admin) Space.icon else Space.navIcon), tint)
-                    Text(stringResource(item.title), color = tint, style = MaterialTheme.typography.labelSmall,
+                    Text(stringResource(item.title), color = if (student) Ocean.ink else tint,
+                        style = if (student) OceanType.studentTab else OceanType.staffTab,
                         textAlign = TextAlign.Center)
                 }
             }

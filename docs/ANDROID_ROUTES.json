@@ -1,5 +1,5 @@
 {
-  "version": "1.2",
+  "version": "1.3-draft.5.0D",
   "start": "splash",
   "routes": [
     {
@@ -7,399 +7,456 @@
       "composable": "SplashScreen",
       "arguments": "—",
       "start": true,
-      "role": "shared"
+      "role": "shared",
+      "status": "implemented"
     },
     {
       "route": "welcome",
       "composable": "OnboardingScreen",
       "arguments": "—",
       "start": false,
-      "role": "shared"
+      "role": "shared",
+      "status": "implemented"
     },
     {
       "route": "login",
       "composable": "LoginScreen",
       "arguments": "—",
       "start": false,
-      "role": "shared"
+      "role": "shared",
+      "status": "implemented"
     },
     {
       "route": "register",
       "composable": "RegisterScreen",
       "arguments": "—",
       "start": false,
-      "role": "shared"
+      "role": "shared",
+      "status": "implemented"
     },
     {
       "route": "reset-password",
       "composable": "ResetPasswordScreen",
       "arguments": "—",
       "start": false,
-      "role": "shared"
+      "role": "shared",
+      "status": "demo_only"
     },
     {
       "route": "consent",
       "composable": "ConsentScreen",
       "arguments": "—",
       "start": false,
-      "role": "shared"
+      "role": "shared",
+      "status": "implemented"
     },
     {
       "route": "student/home",
       "composable": "HomeScreen",
       "arguments": "—",
       "start": false,
-      "role": "student"
+      "role": "student",
+      "status": "shell"
     },
     {
       "route": "student/mind",
       "composable": "MindScreen",
       "arguments": "—",
       "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/space",
-      "composable": "SpaceScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/checkin",
-      "composable": "DailyCheckInScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/progress",
-      "composable": "ProgressScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/history",
-      "composable": "HistoryScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/diary",
-      "composable": "DiaryScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/diary/edit?entryId={entryId}",
-      "composable": "DiaryEditScreen",
-      "arguments": "entryId: UUID?",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/profile",
-      "composable": "ProfileScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/profile/edit",
-      "composable": "ProfileEditScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/profile/avatar",
-      "composable": "AvatarSourceScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/profile/avatar/camera",
-      "composable": "AvatarCameraScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/profile/avatar/preview",
-      "composable": "AvatarPreviewScreen",
-      "arguments": "local temporary URI via SavedStateHandle; never URI in URL",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/privacy",
-      "composable": "PrivacyScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/notifications",
-      "composable": "NotificationsScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/screening/intro/{instrumentCode}",
-      "composable": "ScreeningIntroScreen",
-      "arguments": "instrumentCode: enum; assignment required for specific",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "screen/assessment/{assessmentId}",
-      "composable": "ScreeningFormScreen",
-      "arguments": "assessmentId: UUID",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/result/{assessmentId}",
-      "composable": "ScreeningResultScreen",
-      "arguments": "assessmentId: UUID",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/assignments",
-      "composable": "AssignmentListScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/care",
-      "composable": "CareScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/care/request",
-      "composable": "ConsultationRequestScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/care/plan/{caseId}",
-      "composable": "CarePlanScreen",
-      "arguments": "caseId: UUID",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/lumi",
-      "composable": "LumiChatScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/lumi/context",
-      "composable": "LumiContextScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/community",
-      "composable": "CommunityScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/community/post/{postId}",
-      "composable": "CommunityPostScreen",
-      "arguments": "postId: UUID",
-      "start": false,
-      "role": "student"
-    },
-    {
-      "route": "student/community/create",
-      "composable": "CreatePostScreen",
-      "arguments": "—",
-      "start": false,
-      "role": "student"
+      "role": "student",
+      "status": "shell"
     },
     {
       "route": "student/education",
       "composable": "EducationScreen",
       "arguments": "—",
       "start": false,
-      "role": "student"
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/space",
+      "composable": "SpaceScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/checkin",
+      "composable": "DailyCheckInScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/progress",
+      "composable": "ProgressScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/history",
+      "composable": "HistoryScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/diary",
+      "composable": "DiaryScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/diary/edit?entryId={entryId}",
+      "composable": "DiaryEditScreen",
+      "arguments": "entryId: UUID?",
+      "start": false,
+      "role": "student",
+      "status": "shell_create_only"
+    },
+    {
+      "route": "student/profile",
+      "composable": "ProfileScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/profile/edit",
+      "composable": "ProfileEditScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/profile/avatar",
+      "composable": "AvatarSourceScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/profile/avatar/camera",
+      "composable": "AvatarCameraScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/profile/avatar/preview",
+      "composable": "AvatarPreviewScreen",
+      "arguments": "local temporary URI via SavedStateHandle; never URI in URL",
+      "start": false,
+      "role": "student",
+      "status": "guarded"
+    },
+    {
+      "route": "student/privacy",
+      "composable": "PrivacyScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/notifications",
+      "composable": "NotificationsScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/screening/intro/{instrumentCode}",
+      "composable": "ScreeningIntroScreen",
+      "arguments": "instrumentCode: enum; assignment required for specific",
+      "start": false,
+      "role": "student",
+      "status": "guarded"
+    },
+    {
+      "route": "screen/assessment/{assessmentId}",
+      "composable": "ScreeningFormScreen",
+      "arguments": "assessmentId: UUID",
+      "start": false,
+      "role": "student",
+      "status": "guarded"
+    },
+    {
+      "route": "student/result/{assessmentId}",
+      "composable": "ScreeningResultScreen",
+      "arguments": "assessmentId: UUID",
+      "start": false,
+      "role": "student",
+      "status": "guarded"
+    },
+    {
+      "route": "student/assignments",
+      "composable": "AssignmentListScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/care",
+      "composable": "CareScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/care/request",
+      "composable": "ConsultationRequestScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/care/plan/{caseId}",
+      "composable": "CarePlanScreen",
+      "arguments": "caseId: UUID",
+      "start": false,
+      "role": "student",
+      "status": "guarded"
+    },
+    {
+      "route": "student/lumi",
+      "composable": "LumiChatScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/lumi/context",
+      "composable": "LumiContextScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/community",
+      "composable": "CommunityScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
+    },
+    {
+      "route": "student/community/post/{postId}",
+      "composable": "CommunityPostScreen",
+      "arguments": "postId: UUID",
+      "start": false,
+      "role": "student",
+      "status": "guarded"
+    },
+    {
+      "route": "student/community/create",
+      "composable": "CreatePostScreen",
+      "arguments": "—",
+      "start": false,
+      "role": "student",
+      "status": "shell"
     },
     {
       "route": "student/education/{contentId}",
       "composable": "EducationDetailScreen",
       "arguments": "contentId: UUID",
       "start": false,
-      "role": "student"
+      "role": "student",
+      "status": "guarded"
     },
     {
       "route": "safety",
       "composable": "SafetyScreen",
       "arguments": "—",
       "start": false,
-      "role": "shared"
+      "role": "shared",
+      "status": "implemented"
     },
     {
       "route": "psych/dashboard",
       "composable": "PsychDashboardScreen",
       "arguments": "—",
       "start": false,
-      "role": "psychologist"
+      "role": "psychologist",
+      "status": "shell"
     },
     {
       "route": "psych/patients",
       "composable": "PatientListScreen",
       "arguments": "—",
       "start": false,
-      "role": "psychologist"
+      "role": "psychologist",
+      "status": "shell"
     },
     {
       "route": "psych/patients/{caseId}",
       "composable": "PatientDetailScreen",
       "arguments": "caseId: UUID",
       "start": false,
-      "role": "psychologist"
+      "role": "psychologist",
+      "status": "guarded"
     },
     {
       "route": "psych/assessment/{caseId}",
       "composable": "ClinicalAssessmentScreen",
       "arguments": "caseId: UUID",
       "start": false,
-      "role": "psychologist"
+      "role": "psychologist",
+      "status": "guarded"
     },
     {
       "route": "psych/recommendations/{caseId}",
       "composable": "RecommendationReviewScreen",
       "arguments": "caseId: UUID",
       "start": false,
-      "role": "psychologist"
+      "role": "psychologist",
+      "status": "guarded"
     },
     {
       "route": "psych/diagnoses/{caseId}",
       "composable": "DiagnosisScreen",
       "arguments": "caseId: UUID",
       "start": false,
-      "role": "psychologist"
+      "role": "psychologist",
+      "status": "guarded"
     },
     {
       "route": "psych/care-plan/{caseId}",
       "composable": "CarePlanEditScreen",
       "arguments": "caseId: UUID",
       "start": false,
-      "role": "psychologist"
+      "role": "psychologist",
+      "status": "guarded"
     },
     {
       "route": "psych/schedule",
       "composable": "ScheduleScreen",
       "arguments": "—",
       "start": false,
-      "role": "psychologist"
+      "role": "psychologist",
+      "status": "shell"
     },
     {
       "route": "psych/knowledge",
       "composable": "KnowledgeBaseScreen",
       "arguments": "—",
       "start": false,
-      "role": "psychologist"
+      "role": "psychologist",
+      "status": "shell"
     },
     {
       "route": "psych/knowledge/{ruleId}",
       "composable": "KnowledgeRuleScreen",
       "arguments": "ruleId: UUID",
       "start": false,
-      "role": "psychologist"
+      "role": "psychologist",
+      "status": "guarded"
     },
     {
       "route": "psych/profile",
       "composable": "ProfessionalProfileScreen",
       "arguments": "—",
       "start": false,
-      "role": "psychologist"
+      "role": "psychologist",
+      "status": "shell"
     },
     {
       "route": "admin/dashboard",
       "composable": "AdminDashboardScreen",
       "arguments": "—",
       "start": false,
-      "role": "admin"
+      "role": "admin",
+      "status": "shell"
     },
     {
       "route": "admin/users",
       "composable": "AdminUsersScreen",
       "arguments": "—",
       "start": false,
-      "role": "admin"
+      "role": "admin",
+      "status": "shell"
     },
     {
       "route": "admin/users/{userId}",
       "composable": "AdminUserDetailScreen",
       "arguments": "userId: UUID",
       "start": false,
-      "role": "admin"
+      "role": "admin",
+      "status": "guarded"
     },
     {
       "route": "admin/manage",
       "composable": "AdminManageScreen",
       "arguments": "—",
       "start": false,
-      "role": "admin"
+      "role": "admin",
+      "status": "shell"
     },
     {
       "route": "admin/verifications",
       "composable": "AdminVerificationsScreen",
       "arguments": "—",
       "start": false,
-      "role": "admin"
+      "role": "admin",
+      "status": "shell"
     },
     {
       "route": "admin/verifications/{verificationId}",
       "composable": "AdminVerificationDetailScreen",
       "arguments": "verificationId: UUID",
       "start": false,
-      "role": "admin"
+      "role": "admin",
+      "status": "guarded"
     },
     {
       "route": "admin/reports",
       "composable": "AdminReportsScreen",
       "arguments": "—",
       "start": false,
-      "role": "admin"
+      "role": "admin",
+      "status": "guarded"
     },
     {
       "route": "admin/reports/{reportId}",
       "composable": "AdminReportDetailScreen",
       "arguments": "reportId: UUID",
       "start": false,
-      "role": "admin"
+      "role": "admin",
+      "status": "guarded"
     },
     {
       "route": "admin/audit",
       "composable": "AdminAuditScreen",
       "arguments": "—",
       "start": false,
-      "role": "admin"
+      "role": "admin",
+      "status": "shell"
     },
     {
       "route": "admin/settings",
       "composable": "AdminSettingsScreen",
       "arguments": "—",
       "start": false,
-      "role": "admin"
+      "role": "admin",
+      "status": "shell"
     }
   ],
   "state_only": [
@@ -408,6 +465,41 @@
     "loading",
     "empty",
     "error",
-    "offline"
-  ]
+    "offline",
+    "onboarding_permission_mask",
+    "guided_tour_step",
+    "review_pending",
+    "chat_with_or_without_srq"
+  ],
+  "student_tabs": [
+    {
+      "label": "Home",
+      "route": "student/home",
+      "figma": "350:27352"
+    },
+    {
+      "label": "Mind",
+      "route": "student/mind",
+      "figma": "350:29886"
+    },
+    {
+      "label": "Explore",
+      "route": "student/education",
+      "figma": "350:30357"
+    },
+    {
+      "label": "Space",
+      "route": "student/space",
+      "figma": "350:30308"
+    }
+  ],
+  "aliases": [
+    {
+      "alias": "student/explore",
+      "target": "student/education",
+      "role": "student",
+      "kind": "design_only"
+    }
+  ],
+  "notes": "composable adalah nama target desain. status merujuk pada aplikasi 5.0-D. Alias desain bukan deep link atau destination tambahan."
 }

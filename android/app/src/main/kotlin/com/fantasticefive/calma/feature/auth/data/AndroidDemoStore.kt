@@ -11,8 +11,9 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 import kotlinx.serialization.json.Json
 
-internal class AndroidDemoStore(context: Context) : DemoStore {
-    private val storage = EncryptedFile(context, "demo-auth-v1", "calma-demo-v1")
+internal class AndroidDemoStore(private val storage: EncryptedFile) : DemoStore {
+    constructor(context: Context) : this(EncryptedFile(context, "demo-auth-v1", "calma-demo-v1"))
+
     override fun read() = storage.read()?.let { Json.decodeFromString(DemoSnapshot.serializer(), it) }
         ?: DemoSnapshot()
 

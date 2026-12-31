@@ -147,19 +147,19 @@ fun MoodSelector(
                         Surface(
                             modifier = Modifier.weight(1f).fillMaxHeight()
                                 .selectable(active, enabled, Role.RadioButton) { onSelect(mood) },
-                            shape = Corners.field, color = if (active) Ocean.soft else Ocean.surface,
+                            shape = Corners.small, color = if (active) Ocean.soft else Ocean.surface,
                             border = if (active) BorderStroke(Space.micro, Ocean.primary) else null,
                         ) {
                             Column(
-                                Modifier.heightIn(min = Space.chipMin).padding(Space.xxs),
+                                Modifier.heightIn(min = Space.moodHeight).padding(horizontal = Space.micro, vertical = Space.xxs),
                                 verticalArrangement = Arrangement.Center,
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 MoodIcon(mood)
                                 Text(
                                     stringResource(mood.label), textAlign = TextAlign.Center,
-                                    style = if (active) MaterialTheme.typography.labelSmall else MaterialTheme.typography.bodySmall,
-                                    color = if (enabled) Ocean.ink else Ocean.muted,
+                                    style = if (active) MaterialTheme.typography.labelSmall else OceanType.mood,
+                                    color = if (active && enabled) Ocean.ink else Ocean.muted,
                                 )
                             }
                         }

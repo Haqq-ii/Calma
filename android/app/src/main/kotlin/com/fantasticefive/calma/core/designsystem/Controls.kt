@@ -60,14 +60,14 @@ fun CalmaButton(
             disabledContainerColor = Ocean.infoSurface, disabledContentColor = Ocean.muted,
         ),
         border = if (style == ButtonStyle.Outlined) BorderStroke(Space.hairline, if (enabled) Ocean.primary else Ocean.border) else null,
-        shape = Corners.pill,
+        shape = Corners.panel,
         contentPadding = PaddingValues(horizontal = Space.gutter, vertical = Space.sm),
     ) {
         if (loading) {
             CalmaProgress(modifier = Modifier.size(Space.md))
             Spacer(Modifier.width(Space.xs))
         }
-        Text(label)
+        Text(label, style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -103,19 +103,26 @@ fun CalmaTextField(
     transformation: VisualTransformation = VisualTransformation.None,
     options: KeyboardOptions = KeyboardOptions.Default,
     actions: KeyboardActions = KeyboardActions.Default,
+    accessField: Boolean = false,
     trailing: @Composable (() -> Unit)? = null,
 ) {
     val hint = errorMessage ?: helper
+    if (accessField) Text(label, Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.labelMedium)
     OutlinedTextField(
         value = value, onValueChange = onValueChange,
-        modifier = modifier.fillMaxWidth().semantics { if (errorMessage != null) error(errorMessage) },
-        label = { Text(label) }, singleLine = true, enabled = enabled, shape = Corners.field,
+        modifier = modifier.fillMaxWidth().semantics {
+            if (accessField) contentDescription = label
+            if (errorMessage != null) error(errorMessage)
+        },
+        label = if (accessField) null else { { Text(label) } },
+        textStyle = MaterialTheme.typography.bodyMedium,
+        singleLine = true, enabled = enabled, shape = if (accessField) Corners.small else Corners.field,
         isError = errorMessage != null, visualTransformation = transformation,
         keyboardOptions = options, keyboardActions = actions, trailingIcon = trailing,
         supportingText = if (hint == null) null else { { Text(hint) } },
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = Ocean.surface, unfocusedContainerColor = Ocean.surface,
-            errorContainerColor = Ocean.surface, unfocusedBorderColor = Ocean.muted,
+            errorContainerColor = Ocean.surface, unfocusedBorderColor = Ocean.border,
         ),
     )
 }
@@ -142,11 +149,12 @@ fun CalmaSearchField(
 @Composable
 fun CalmaPasswordField(
     value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier,
-    enabled: Boolean = true, errorMessage: String? = null,
+    enabled: Boolean = true, errorMessage: String? = null, accessField: Boolean = false,
 ) {
     var visible by remember { mutableStateOf(false) }
     CalmaTextField(
         value, onValueChange, stringResource(R.string.ds_password), modifier, enabled, errorMessage,
+        accessField = accessField,
         transformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
         options = KeyboardOptions(keyboardType = KeyboardType.Password),
         trailing = {

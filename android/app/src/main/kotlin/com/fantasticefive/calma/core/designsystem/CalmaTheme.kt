@@ -1,6 +1,8 @@
 package com.fantasticefive.calma.core.designsystem
 
-import androidx.compose.foundation.background
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,7 +18,11 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -55,7 +61,8 @@ object Ocean {
     val adminText = Color(0xFF516C79)
     val successSurface = Color(0xFFE3F4ED)
     val errorSurface = Color(0xFFFFEEEE)
-    val shadow = primary.copy(alpha = .08f)
+    val pale = Color(0xFFF2F9FC)
+    val shadow = ink.copy(alpha = .08f)
 }
 
 object Space {
@@ -72,7 +79,17 @@ object Space {
     val button = 52.dp
     val navIcon = 22.dp
     val icon = 24.dp
-    val mood = 38.dp
+    val headerIcon = 21.dp
+    val welcomeHeight = 152.dp
+    val mood = 32.dp
+    val moodHeight = 70.dp
+    val navHorizontal = 6.dp
+    val navGap = 3.dp
+    val splashBlock = 580.dp
+    val splashLumi = 145.dp
+    val splashLogo = 82.dp
+    val splashWordmark = 153.dp
+    val heroLumi = 115.dp
     val logo = 44.dp
     val wordmark = 86.dp
     val wordmarkHeight = 38.dp
@@ -96,6 +113,8 @@ object Corners {
     val panel = RoundedCornerShape(16.dp)
     val chart = RoundedCornerShape(20.dp)
     val hero = RoundedCornerShape(22.dp)
+    val brand = RoundedCornerShape(35.dp)
+    val studentTab = RoundedCornerShape(24.dp)
     val pill = RoundedCornerShape(50)
 }
 
@@ -121,13 +140,24 @@ private val jakarta = FontFamily(
 private fun style(size: Int, line: Int, weight: FontWeight = FontWeight.Normal) =
     TextStyle(fontFamily = jakarta, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp)
 
+object OceanType {
+    val heroTitle = style(19, 25, FontWeight.Bold)
+    val welcomeTitle = style(19, 28, FontWeight.Bold)
+    val welcomeBody = style(13, 19)
+    val heroBody = style(13, 17)
+    val mood = style(11, 13, FontWeight.Medium)
+    val studentTab = style(11, 20)
+    val staffTab = style(11, 15, FontWeight.SemiBold)
+    val splash = style(16, 23, FontWeight.Medium)
+}
+
 private val type = Typography(
     displayLarge = style(40, 52, FontWeight.Bold),
     displayMedium = style(34, 44, FontWeight.Bold),
     displaySmall = style(30, 40, FontWeight.Bold),
-    headlineLarge = style(28, 36, FontWeight.Bold),
+    headlineLarge = style(27, 39, FontWeight.Bold),
     headlineMedium = style(24, 32, FontWeight.Bold),
-    headlineSmall = style(20, 28, FontWeight.Bold),
+    headlineSmall = style(20, 29, FontWeight.Bold),
     titleLarge = style(18, 24, FontWeight.Bold),
     titleMedium = style(16, 22, FontWeight.SemiBold),
     titleSmall = style(15, 21, FontWeight.SemiBold),
@@ -135,7 +165,7 @@ private val type = Typography(
     bodyMedium = style(14, 20),
     bodySmall = style(12, 18),
     labelLarge = style(15, 20, FontWeight.SemiBold),
-    labelMedium = style(13, 18, FontWeight.SemiBold),
+    labelMedium = style(13, 19, FontWeight.SemiBold),
     labelSmall = style(12, 16, FontWeight.SemiBold),
 )
 
@@ -157,8 +187,56 @@ private val shapes = Shapes(Corners.small, Corners.field, Corners.panel, Corners
 
 @Composable
 fun CalmaTheme(reducedMotion: Boolean = false, content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalReducedMotion provides reducedMotion, LocalContentColor provides Ocean.ink) {
+    var systemReduced by remember { mutableStateOf(!android.animation.ValueAnimator.areAnimatorsEnabled()) }
+    LifecycleResumeEffect(Unit) {
+        systemReduced = !android.animation.ValueAnimator.areAnimatorsEnabled()
+        onPauseOrDispose { }
+    }
+    CompositionLocalProvider(LocalReducedMotion provides (systemReduced || reducedMotion), LocalContentColor provides Ocean.ink) {
         MaterialTheme(colorScheme = colors, typography = type, shapes = shapes, content = content)
+    }
+}
+
+enum class Backdrop {
+    Access, Home, Mind, Explore, SpacePage, Conversation, Professional, Admin;
+
+    companion object {
+        fun forTab(role: CalmaRole, selected: CapsuleItem? = null) = when (role) {
+            CalmaRole.Admin -> Admin
+            CalmaRole.Psychologist -> Professional
+            CalmaRole.Student -> when (selected) {
+                CapsuleItem.Mind -> Mind
+                CapsuleItem.Explore -> Explore
+                CapsuleItem.SpaceTab -> SpacePage
+                else -> Home
+            }
+        }
+    }
+}
+
+private fun Backdrop.brush(size: Size, adminHeight: Float): Brush = when (this) {
+    Backdrop.Home -> Brush.verticalGradient(
+        0f to Ocean.mist, .25f to Ocean.soft, .72f to Ocean.surface, 1f to Ocean.surface,
+    )
+    Backdrop.Access -> Brush.verticalGradient(
+        0f to Ocean.soft, .30f to Ocean.surface, 1f to Ocean.surface,
+    )
+    Backdrop.Mind -> Brush.verticalGradient(
+        0f to Ocean.pale, .26f to Ocean.surface, 1f to Ocean.surface,
+    )
+    Backdrop.Conversation -> Brush.verticalGradient(listOf(Ocean.pale, Ocean.surface))
+    Backdrop.Professional -> Brush.verticalGradient(
+        0f to Ocean.soft, .26f to Ocean.soft, .67f to Ocean.surface, 1f to Ocean.surface,
+    )
+    Backdrop.Admin -> Brush.verticalGradient(listOf(Ocean.adminMist, Ocean.workspace), endY = adminHeight)
+    Backdrop.Explore, Backdrop.SpacePage -> {
+        // Figma's normalized gradient transform has first row [0.707, 0.707, -0.12].
+        val normal = Offset(.707f / size.width.coerceAtLeast(1f), .707f / size.height.coerceAtLeast(1f))
+        val axis = normal / normal.getDistanceSquared()
+        val stops = if (this == Backdrop.Explore) {
+            arrayOf(0f to Ocean.soft, .32f to Ocean.surface, .78f to Ocean.surface, 1f to Ocean.soft)
+        } else arrayOf(0f to Ocean.soft, .42f to Ocean.surface, 1f to Ocean.pale)
+        Brush.linearGradient(*stops, start = axis * .12f, end = axis * 1.12f)
     }
 }
 
@@ -166,18 +244,11 @@ fun CalmaTheme(reducedMotion: Boolean = false, content: @Composable () -> Unit) 
 fun OceanBackground(
     modifier: Modifier = Modifier,
     role: CalmaRole = CalmaRole.Student,
+    backdrop: Backdrop = Backdrop.forTab(role),
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val brush = if (role == CalmaRole.Admin) {
-        Brush.verticalGradient(
-            listOf(Ocean.adminMist, Ocean.workspace),
-            endY = with(LocalDensity.current) { Space.adminFade.toPx() },
-        )
-    } else {
-        Brush.verticalGradient(
-            0f to if (role == CalmaRole.Student) Ocean.mist else Ocean.soft,
-            .26f to Ocean.soft, .67f to Ocean.surface, 1f to Ocean.surface,
-        )
-    }
-    Box(modifier.fillMaxSize().background(brush), content = content)
+    Box(modifier.fillMaxSize().drawWithCache {
+        val fill = backdrop.brush(size, Space.adminFade.toPx())
+        onDrawBehind { drawRect(fill) }
+    }, content = content)
 }

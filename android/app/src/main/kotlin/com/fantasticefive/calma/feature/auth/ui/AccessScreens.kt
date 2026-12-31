@@ -31,9 +31,10 @@ internal fun AccessPage(
     title: String? = null,
     back: (() -> Unit)? = null,
     safety: (() -> Unit)? = null,
+    backdrop: Backdrop = Backdrop.Access,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    OceanBackground {
+    OceanBackground(backdrop = backdrop) {
         Column(
             Modifier.align(Alignment.TopCenter).widthIn(max = Space.contentMax)
                 .fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState())
@@ -57,20 +58,20 @@ internal fun AccessPage(
 }
 
 @Composable
-internal fun SplashScreen(onStart: () -> Unit, safety: () -> Unit, restoring: Boolean = false, error: String? = null, clear: (() -> Unit)? = null) {
+internal fun SplashScreen(onStart: () -> Unit, safety: () -> Unit, restoring: Boolean = false, error: String? = null, clear: (() -> Unit)? = null, review: (() -> Unit)? = null) {
     var info by rememberSaveable { mutableStateOf(false) }
     AccessPage(safety = safety) {
         Column(
-            Modifier.fillMaxWidth().padding(vertical = Space.xl),
+            Modifier.fillMaxWidth().heightIn(min = Space.splashBlock).padding(Space.md),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Space.md),
+            verticalArrangement = Arrangement.spacedBy(Space.md, Alignment.CenterVertically),
         ) {
-            Box(Modifier.size(Space.mascot).background(Ocean.infoSurface, Corners.hero), contentAlignment = Alignment.Center) {
-                CalmaLogo(Modifier.size(Space.wordmark))
+            Box(Modifier.size(Space.mascot).background(Ocean.infoSurface, Corners.brand), contentAlignment = Alignment.Center) {
+                CalmaLogo(Modifier.size(Space.splashLogo))
             }
-            Image(painterResource(R.drawable.calma_wordmark), "Calma", Modifier.width(Space.wordmark * 1.8f))
-            Text("Kenali dirimu, selangkah demi\nselangkah.", textAlign = TextAlign.Center)
-            Lumi(LumiExpression.Menyapa, Modifier.size(Space.mascot + Space.lg))
+            Image(painterResource(R.drawable.calma_wordmark), "Calma", Modifier.width(Space.splashWordmark))
+            Text("Kenali dirimu, selangkah demi\nselangkah.", textAlign = TextAlign.Center, style = OceanType.splash, color = Ocean.muted)
+            Lumi(LumiExpression.Menyapa, Modifier.width(Space.splashLumi).aspectRatio(145f / 128.688f))
             Text(if (demoMode) "Mode demo · Data simulasi" else "$modeLabel · Hanya data sintetis", style = MaterialTheme.typography.labelMedium)
         }
         when {
@@ -81,6 +82,7 @@ internal fun SplashScreen(onStart: () -> Unit, safety: () -> Unit, restoring: Bo
             restoring -> LoadingState()
             else -> CalmaButton("Mulai", onStart, Modifier.fillMaxWidth())
         }
+        if (review != null) TextButton(review) { Text("Lihat panduan") }
         TextButton({ info = true }, Modifier.align(Alignment.CenterHorizontally)) { Text("Tentang Calma") }
         if (info) Dialog({ info = false }) {
             val model = viewModel { BaselineViewModel(BuildInfoRepository) }
@@ -102,7 +104,7 @@ private val pages = listOf(
 )
 
 @Composable
-internal fun OnboardingScreen(login: () -> Unit, register: () -> Unit, safety: () -> Unit) {
+internal fun OnboardingScreen(login: () -> Unit, register: () -> Unit, safety: () -> Unit, complete: () -> Unit) {
     var index by rememberSaveable { mutableIntStateOf(0) }
     BackHandler(index > 0) { index-- }
     val page = pages[index]
@@ -119,25 +121,25 @@ internal fun OnboardingScreen(login: () -> Unit, register: () -> Unit, safety: (
             Text(modeLabel, style = MaterialTheme.typography.labelSmall)
         }
         Text(page.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
-        CalmaCard(style = CardStyle.Hero) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+        CalmaCard(Modifier.heightIn(min = Space.welcomeHeight), style = CardStyle.Welcome) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
-                    Text(page.focus, style = MaterialTheme.typography.headlineSmall)
-                    Text(page.detail, style = MaterialTheme.typography.bodyMedium, color = Ocean.muted)
+                    Text(page.focus, style = OceanType.welcomeTitle)
+                    Text(page.detail, style = OceanType.welcomeBody, color = Ocean.muted)
                 }
-                Lumi(page.face, Modifier.fillMaxWidth(.34f))
+                Lumi(page.face, Modifier.width(Space.heroLumi).aspectRatio(115f / 102f))
             }
         }
-        Text(page.caption, style = MaterialTheme.typography.bodyMedium)
-        CalmaButton(if (last) "Masuk" else "Lanjut", { if (last) login() else index++ }, Modifier.fillMaxWidth())
-        CalmaButton(if (last) "Buat akun" else "Lewati", if (last) register else login,
+        Text(page.caption, style = MaterialTheme.typography.bodyMedium, color = Ocean.muted)
+        CalmaButton(if (last) "Masuk" else "Lanjut", { if (last) { complete(); login() } else index++ }, Modifier.fillMaxWidth())
+        CalmaButton(if (last) "Buat akun" else "Lewati", if (last) { { complete(); register() } } else login,
             Modifier.fillMaxWidth(), ButtonStyle.Outlined)
     }
 }
 
 @Composable
 internal fun SafetyScreen(back: () -> Unit) {
-    AccessPage("Bantuan segera", back) {
+    AccessPage("Bantuan segera", back, backdrop = Backdrop.Mind) {
         Text("Kamu tidak harus menghadapinya sendiri.", style = MaterialTheme.typography.headlineLarge)
         CalmaFeedback(
             "Jika merasa tidak aman atau mungkin menyakiti diri, cari bantuan orang tepercaya dan layanan darurat atau IGD terdekat.",

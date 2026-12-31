@@ -1,12 +1,24 @@
 # Technical Design Document
-Status: arsitektur baseline v1.2 disepakati di diskusi, belum implementasi. Tetapkan versi dependency stabil lewat dokumentasi resmi saat bootstrap; jangan menebak versi.
+Baseline v1.2 dengan pembaruan 5.1. Foundation 1–4B tersedia. Desain modul lanjutan tetap tunduk pada gate masing-masing.
+
+## Status 5.1
+
+[Kontrak data lokal](LOCAL_DATA_POLICY.md) mencatat empat kunci Preferences DataStore dan klasifikasinya. Room dan KSP belum ditambahkan. Jalur produksi saat ini memakai AuthRepository, Flow dan Retrofit serta penyimpanan sesi aman. Backend memvalidasi identitas dan izin, termasuk sesudah restore. Empat operasi aktual tercatat pada api/calma-dev.json dan api/calma-test.json. Operasi lainnya di OpenAPI merupakan target.
+
+CapsuleItem.destination memetakan satu tab ke satu tujuan bertipe. Explore menampilkan pratinjau pada student/education. Dialog, status, tour dan mask tidak menambah rute. Lihat [registry](ANDROID_ROUTES.json).
+
+### Penyimpanan pada perangkat
+
+PreferenceProvider menggunakan konteks Application dan scope IO berumur proses. MainActivity membuat AuthViewModel dengan repository sesi dan preferensi. Compose mengamati pengaturan dengan collectAsStateWithLifecycle. Aplikasi tetap memverifikasi role melalui server. Saat rotasi refresh, berkas sesi terenkripsi membawa penanda acak login opsional yang kompatibel dengan snapshot lama. Penanda tidak boleh digunakan sebagai kredensial. Login baru membuat penanda baru. Penutupan sesi, sesi Guest dan pergantian pemilik menginvalidasi tur. Selama Restoring jangan memutuskan hak akses atau menampilkan tur akun dari cache.
+
+File DataStore berada di noBackupFilesDir dengan pemisahan lingkungan dan folder khusus instrumentasi. Android Backup dan transfer perangkat dikecualikan melalui dua format aturan XML. Lihat [kontrak preferensi](LOCAL_DATA_POLICY.md) dan [bukti 5.1](reports/PHASE_05_1_REPORT.md).
 
 ## Keputusan arsitektur
-- Android: Kotlin, Jetpack Compose, single app tiga role (mahasiswa, psikolog, administrator), Material 3 dan Retrofit, MVVM + repository + use case untuk domain. Navigation Compose, StateFlow/coroutines, Room untuk draft nonklinis/izin, DataStore untuk preferensi nonrahasia, secure storage untuk sesi. Min SDK diusulkan 26, dikonfirmasi dengan perangkat expo dan kelas.
+- Android: Kotlin, Jetpack Compose, single app tiga role (mahasiswa, psikolog, administrator), Material 3 dan Retrofit, MVVM + repository + use case untuk domain. Navigation Compose, StateFlow/coroutines, Preferences DataStore untuk pengaturan nonrahasia, rencana Room untuk metadata publik sah, secure storage untuk sesi. minSdk 26. Uji perangkat fisik tetap diperlukan.
 - Backend: Supabase Auth + PostgreSQL + private Storage, REST API via Edge Functions TypeScript. Server is authoritative untuk akses, score, rule, safety routing, release. Tidak langsung memberi Android akses tabel klinis.
 - Desktop: React + TypeScript responsive, shared API; role psikolog dan administrator (permission operasional terpisah), tahap tambahan.
 - AI: OpenAI API kandidat; model/provider belum dikunci, budget dan privasi perlu review. Gateway backend, sumber data berizin, output schema, timeout/fallback dan rate limiting; secret hanya server. Tidak kirim diary mentah secara default.
-- Repository: monorepo android/, backend/, desktop/, docs/, clinical/, database/, api/, tests/. GitHub: https://github.com/Haqq-ii/Calma.git. Folder implementasi dibuat pada foundation. Gunakan branch kecil, CI lint/test/build, tag demo.
+- Repository monorepo dengan Android di android/app dan migrasi serta fungsi di supabase/. Desktop masih direncanakan. GitHub: https://github.com/Haqq-ii/Calma.git. Gunakan branch kecil, CI lint/test/build, tag demo.
 
 ## Lapisan dan dependensi
 Compose screen → ViewModel / UI state → use case (jika domain kompleks) → repository → API client / local draft.
@@ -14,7 +26,7 @@ Backend route → auth middleware → authorization (role, ownership, assignment
 LUMI gateway tidak boleh mengubah diagnosis, skor, aturan, assignment atau Care Plan. SPKK tidak menggunakan LLM.
 
 ## Data dan consistency
-UUID; created_at UTC, tampil lokal Asia/Jakarta; check-in date lokal unik per mahasiswa. Soft-delete/retensi sesuai SOP; jangan simpan diary pada log. Transaction untuk submit assessment + result + safety event, idempotency key unik. Draft boleh offline sesuai kebijakan; safety message bila sinyal ada tetap lokal, upload hanya bila izin/koneksi. Jangan cache halaman pasien atau data klinis di shared device tanpa enkripsi/review.
+UUID; created_at UTC, tampil lokal Asia/Jakarta; check-in date lokal unik per mahasiswa. Soft-delete/retensi sesuai SOP; jangan simpan diary pada log. Transaction untuk submit assessment + result + safety event, idempotency key unik. Draf klinis offline ditahan hingga review privasi. safety message bila sinyal ada tetap lokal, upload hanya bila izin/koneksi. Jangan cache halaman pasien atau data klinis di shared device tanpa enkripsi/review.
 - API error standar, 401 sesi hilang, 403 akses ditolak, 404 objek tak tersedia, 409 konflik, 422 data tidak valid, 429 limit, 5xx fallback.
 - JWT/role check server; RLS default-deny untuk client, least privilege service credentials, audit dan review query.
 - Reminder Android opt-in, WorkManager untuk pengingat nonpresisi, notifikasi generik tanpa skor/diagnosis; permission sesuai OS.
@@ -35,7 +47,7 @@ Dev environment lokal/staging dengan data sintetis. Demo build signed/test insta
 ## PAB: implementasi teknis
 - Kotlin/Compose dan Navigation Compose; CalmaNavHost, start splash; route pada PAB mapping. Login menentukan subgraph, bukan role picker privilege.
 - CheckInRepository interface; RemoteCheckInRepository dan FakeCheckInRepository; BaseCalmaViewModel abstract extends Android ViewModel; DailyCheckInViewModel dan ScreeningViewModel subclasses. Private MutableStateFlow, public read-only StateFlow; null safety and injected DispatcherProvider.
-- Room EducationEntity, DraftEntity, DraftItemEntity, DAO Flow/CRUD, draft minimum plus encryption/owner isolation; cache education public. DataStore non-sensitive preferences, WorkManager opt-in notification.
+- Rancangan 5.2 hanya dimulai dari metadata edukasi terbit. DraftEntity dan DraftItemEntity pada ERD lama belum disetujui. WorkManager dan notifikasi masih backlog.
 - CameraX PreviewView, ActivityResultContracts.RequestPermission, PickVisualMedia; private cache temporary URI via SavedStateHandle, not navigation argument. Strip metadata; validate MIME/size, private avatar object, owner authorized. Denial/permanent denial fallback. Delete staged bytes on cancel/save; backend remove old object with cleanup and audit, no avatar use in clinical/AI/community.
 - Admin Android role guards (desktop setelah Android) and independent moderation.review / clinical.validate grants; no direct clinical table access, use minimal projection, reasoned mutations, audit. No admin override for clinical gate.
 

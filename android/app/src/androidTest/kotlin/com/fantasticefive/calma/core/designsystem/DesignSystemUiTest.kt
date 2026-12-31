@@ -1,5 +1,7 @@
 package com.fantasticefive.calma.core.designsystem
 
+import com.fantasticefive.calma.DemoSuite
+import com.fantasticefive.calma.DemoSessionRule
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,7 +12,7 @@ import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -21,8 +23,33 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
+@DemoSuite
 class DesignSystemUiTest {
     @get:Rule val ui = createComposeRule()
+
+    @Test
+    fun compactNavbarScalesAndAnnouncesSelectionWithReducedMotion() {
+        ui.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 1.6f)) {
+                CalmaTheme(reducedMotion = true) {
+                    check(LocalReducedMotion.current)
+                    var selected by remember { mutableStateOf(CapsuleItem.Home) }
+                    CalmaCapsule(CalmaRole.Student, selected, { selected = it }, Modifier.width(280.dp))
+                }
+            }
+        }
+        val tabs = SemanticsMatcher.expectValue(
+            androidx.compose.ui.semantics.SemanticsProperties.Role,
+            androidx.compose.ui.semantics.Role.Tab,
+        )
+        ui.onAllNodes(tabs).assertCountEquals(4)
+        for (label in listOf("Home", "Mind", "Explore", "Space")) {
+            ui.onNode(tabs and hasText(label)).assertIsDisplayed().assertHasClickAction()
+                .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+                .performClick().assertIsSelected()
+            ui.onAllNodes(tabs and isSelected()).assertCountEquals(1)
+        }
+    }
 
     @Test
     fun inputSelectionAndLoadingStates() {
@@ -155,6 +182,7 @@ class DesignSystemUiTest {
     }
 }
 
+@DemoSuite
 class ShowcaseUiTest {
     @get:Rule val ui = createAndroidComposeRule<ShowcaseActivity>()
 
@@ -169,6 +197,8 @@ class ShowcaseUiTest {
     @Test
     fun rolePickerAndCapsules() {
         selectTab("Mind")
+        selectTab("Explore")
+        selectTab("Space")
         ui.onNodeWithContentDescription("Profil").performClick()
         ui.onNodeWithText("Psikolog").performClick()
         ui.waitForIdle()
@@ -191,11 +221,14 @@ class ShowcaseUiTest {
     }
 }
 
+@DemoSuite
 class BaselineRegressionTest {
-    @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+    @get:Rule(order = 0) val guest = DemoSessionRule()
+    @get:Rule(order = 1) val ui = createAndroidComposeRule<MainActivity>()
 
     @Test
     fun infoToggleStillWorks() {
+        ui.waitUntil(20_000) { ui.onAllNodesWithText("Mulai").fetchSemanticsNodes().size == 1 }
         ui.onNodeWithText("Tentang Calma").performScrollTo().performClick()
         ui.onNodeWithText("Calma").assertIsDisplayed()
         ui.onNodeWithText("Info aplikasi").performClick()

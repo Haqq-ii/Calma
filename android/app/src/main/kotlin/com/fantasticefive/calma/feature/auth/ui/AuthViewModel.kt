@@ -10,23 +10,58 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
+import com.fantasticefive.calma.core.preferences.*
+import com.fantasticefive.calma.feature.auth.data.Session
 
 data class AuthUiState(val busy: Boolean = false, val issue: AuthIssue? = null, val checkEmail: Boolean = false)
 
-class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
+class AuthViewModel(
+    private val repository: AuthRepository,
+    private val preferences: PreferencesRepository,
+) : ViewModel() {
     val foundation = repository as? FoundationRepository
     val session = repository.session
     private val mutable = MutableStateFlow(AuthUiState())
     val ui = mutable.asStateFlow()
 
-    init { restore() }
+    val settings = preferences.settings.stateIn(viewModelScope, SharingStarted.Eagerly, AppSettings())
+    private val storageFailure = MutableStateFlow<StorageProblem?>(null)
+    val preferenceIssue = storageFailure.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            session.collect { current ->
+                if (current != Session.Restoring) {
+                    preferences.invalidate(session)?.let { storageFailure.value = it }
+                }
+            }
+        }
+        restore()
+    }
+
+    fun motionChanged(value: Boolean) {
+        viewModelScope.launch { storageFailure.value = preferences.setReducedMotion(value) }
+    }
+
+    fun onboardingCompleted() {
+        viewModelScope.launch { storageFailure.value = preferences.setOnboardingCompleted(true) }
+    }
 
     fun restore() = submit { restore() }
     fun login(email: String, password: String) = submit { login(email, password) }
     fun register(name: String, email: String, password: String) =
         submit { registerStudent(name, email, password) }
     fun consent(understood: Boolean, agreed: Boolean) = submit(checkEmail = foundation != null) { acceptPrivacy(understood, agreed) }
-    fun logout() = submit { logout() }
+    fun logout() = submit {
+        try {
+            logout()
+        } finally {
+            // Local logout may succeed even when the server cannot be reached.
+            preferences.invalidate(session)?.let { storageFailure.value = it }
+        }
+    }
 
     fun clearError() {
         if (!mutable.value.busy) mutable.value = AuthUiState()

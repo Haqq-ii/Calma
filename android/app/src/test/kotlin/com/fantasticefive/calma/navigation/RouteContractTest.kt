@@ -1,5 +1,7 @@
 package com.fantasticefive.calma.navigation
 
+import com.fantasticefive.calma.core.designsystem.CalmaRole
+import com.fantasticefive.calma.core.designsystem.tabs
 import java.io.File
 import kotlinx.serialization.json.*
 import org.junit.Assert.assertEquals
@@ -12,8 +14,34 @@ class RouteContractTest {
             it.jsonObject.getValue("route").jsonPrimitive.content to it.jsonObject.getValue("role").jsonPrimitive.content
         }
         assertEquals("splash", json.getValue("start").jsonPrimitive.content)
-        assertEquals(57, expected.size)
+        assertEquals(json.getValue("routes").jsonArray.size, expected.size)
         assertEquals(expected, declared)
+        val tabs = json.getValue("student_tabs").jsonArray.map { it.jsonObject }
+        assertEquals(listOf("Home", "Mind", "Explore", "Space"), tabs.map { it.getValue("label").jsonPrimitive.content })
+        val paths = CalmaRole.Student.tabs.map { tab ->
+            when (tab.destination) {
+                Route.Home -> contract<Route.Home>().first
+                Route.Mind -> contract<Route.Mind>().first
+                Route.Education -> contract<Route.Education>().first
+                Route.Space -> contract<Route.Space>().first
+                else -> error("Invalid student tab")
+            }
+        }
+        assertEquals(tabs.map { it.getValue("route").jsonPrimitive.content }, paths)
+        for (role in CalmaRole.entries) {
+            val destinations = role.tabs.map { it.destination }
+            assertEquals(destinations.size, destinations.distinct().size)
+            for (destination in destinations) {
+                val owner = when (destination) {
+                    is Route.Student -> CalmaRole.Student
+                    is Route.Psychologist -> CalmaRole.Psychologist
+                    is Route.Admin -> CalmaRole.Admin
+                    is Route.Shared -> error("Shared route in role tabs")
+                }
+                assertEquals(role, owner)
+                assertEquals(false, destination.requiresContext())
+            }
+        }
     }
 
     private inline fun <reified T : Route> contract(): Pair<String, String> {

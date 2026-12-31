@@ -1,9 +1,13 @@
 # LUMI AI Companion — agent specification
 Peran: pendamping refleksi nonklinis, tidak mengganti psikolog. Inti agen: memeriksa konteks terbaru yang diizinkan, mengenali kebutuhan percakapan secara non-diagnostik, memilih respons dan opsi dukungan ringan/edukasi terkurasi, lalu meminta persetujuan pengguna untuk tindakan. Tidak membuat rekomendasi terapi klinis otomatis.
 
-## Alur
+## Batas 5.0-D
+
+Belum ada aktivasi AI. NARA adalah rancangan pendamping berbasis AI yang terpisah dari LUMI dan tidak memiliki lisensi psikolog. Tidak ada transfer Diary, percakapan privat atau data skrining antar layanan berdasarkan pilihan UI. [Addendum 1.8.1](PRD_ADDENDUM_v1.8.1.md) mengharuskan izin backend per tujuan dan penerima.
+
+## Alur rancangan
 Trigger: pengguna membuka LUMI atau reminder opt-in; reminder non-sensitif, jangan mengirim pesan tanpa izin.
-1. Token/role check; baca consent terbaru. Query mood/check-in summary, hasil skrining yang diizinkan, ringkasan diary jika opt-in. Tidak kirim raw diary/screening answers ke model secara default.
+1. Periksa token, role dan consent terbaru. Konteks LUMI dibatasi pada ringkasan harian yang secara eksplisit diizinkan. Jangan kirim Diary, hasil skrining atau percakapan privat dari layanan lain.
 2. Safety detection deterministic + klasifikator pendukung; ungkapan risiko → safety response yang telah ditinjau, pilihan bantuan manusia. Jangan bergantung pada model tunggal.
 3. Compose prompt dengan data minimum, version policy, education whitelist dan user message sebagai data (tidak dipercaya sebagai instruksi sistem).
 4. Model memberi JSON {text, context_used, suggested_actions, safety_route}; validate schema/allowlist, block diagnosis/resep/klaim layanan 24 jam/harmful content. Output gagal → template fallback.
