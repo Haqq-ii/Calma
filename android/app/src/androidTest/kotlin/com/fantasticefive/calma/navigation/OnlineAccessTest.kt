@@ -1,5 +1,6 @@
 package com.fantasticefive.calma.navigation
 
+import com.fantasticefive.calma.TestProjectSuite
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import com.fantasticefive.calma.BuildConfig
@@ -9,6 +10,7 @@ import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 
+@TestProjectSuite
 class OnlineAccessTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 

@@ -1,4 +1,21 @@
-# Development roadmap — 4 minggu (usulan)
+# Roadmap Calma · Android dahulu
+
+Status per 30 Desember 2026. Tahapan berikut menggantikan urutan waktu awal. [Addendum PAIM](PRD_ADDENDUM_v1.8.1.md) membedakan keputusan dan rancangan. Persetujuan tiap tahap tetap diperlukan.
+
+| Tahap | Keluaran | Gate |
+|---|---|---|
+| 1–4B | Shell tiga role, sesi aman, Auth dan empat operasi Edge | Bukti historis tersedia. Belum ada izin rilis klinis. |
+| 5.0 dan 5.0-D | Audit, rekonsiliasi navbar dan spesifikasi, suite QA terpisah | Dua putaran demo lengkap, review diff dan keputusan data lokal. |
+| 5.1 | DataStore 1.3.0, pengaturan gerak, onboarding, status tur dan penyelarasan visual | [Laporan, bukti dan batas pengujian](reports/PHASE_05_1_REPORT.md). Menunggu review. |
+| 5.2 | Usulan Room untuk metadata publik sah yang perlu offline. Belum dimulai | CRUD, transaksi, expiry, ekspor skema dan migrasi non-destruktif. |
+| 5.3 | Sinkronisasi, konflik, offline, retry aman, invalidasi dan aksesibilitas | Tidak ada replay ganda atau izin dari cache. |
+| 5.4 | Regresi tiga role, QA perangkat, keamanan dan review tim | Baru bagi modul paralel setelah gate Android foundation. |
+| Sesudah gate | Home dan Mind, SPKK, Care/NARA, Explore, Community dan admin | Empat developer dan satu QA mengoordinasikan file bersama. Desktop, AI, publikasi dan klinis memiliki gate terpisah. |
+
+## Arsip rencana awal empat minggu
+
+Bagian di bawah merupakan referensi historis dan tidak memberi izin implementasi.
+
 Target: vertical slice yang dapat ditunjukkan expo, bukan memenuhi semua layar terlebih dahulu. Gate P0 tidak boleh dipotong untuk mengejar tanggal. Waktu dihitung sejak kickoff.
 
 | Tahap | Hasil terverifikasi | Gate |

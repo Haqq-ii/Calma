@@ -1,6 +1,10 @@
 # API contract
 Base /v1 • JSON UTF-8 • Bearer access token • request_id • ISO 8601 UTC timestamps. Referensi mesin: api/openapi.yaml.
 
+## Ketersediaan 5.0-D
+
+Manifest [dev](../api/calma-dev.json) dan [test](../api/calma-test.json) mencantumkan GET /me, GET /cases, POST /consents dan POST /consents/{id}/revoke. Supabase Auth memiliki jalur tersendiri. Endpoint lain di bawah ini adalah rancangan. Alias Explore tidak menambah API. Empat preferensi UI tidak membuat grant atau memperluas scope. Jangan mengirim konteks AI berdasarkan izin profesional.
+
 ## Roles dan error
 student, psychologist, admin; moderasi melalui admin dengan grant moderation.review; identitas dari token verified, bukan body. Semua endpoint klinis validasi ownership/case assignment/consent. Error envelope {code, message, request_id, field_errors?}; jangan bocorkan keberadaan pasien ke akses tidak sah. 401 auth, 403 forbidden, 404 not found, 409 conflict, 422 validation, 429 rate limit, 503 temporarily unavailable.
 

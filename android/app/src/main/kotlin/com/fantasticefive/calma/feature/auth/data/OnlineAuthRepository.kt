@@ -17,7 +17,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import retrofit2.Response
 
-@Serializable internal class SavedSession(val id: String, val refresh: String)
+@Serializable internal class SavedSession(val id: String, val refresh: String, val instance: String? = null)
 internal interface SessionStore {
     fun read(): SavedSession?
     fun save(value: SavedSession)
@@ -150,7 +150,7 @@ internal class OnlineAuthRepository(
         val saved = store.read() ?: return false
         try {
             val tokens = request(badRequest = AuthIssue.Expired) { api.refresh(Refresh(saved.refresh)) }
-            establish(tokens, saved.id)
+            establish(tokens, saved.id, saved.instance)
             return true
         } catch (e: AuthFailure) {
             if (e.issue in setOf(AuthIssue.Expired, AuthIssue.Denied, AuthIssue.Unconfirmed)) forget()
@@ -168,11 +168,12 @@ internal class OnlineAuthRepository(
         }
     }
 
-    private suspend fun establish(tokens: Tokens, expected: String) {
+    private suspend fun establish(tokens: Tokens, expected: String, restoredInstance: String? = null) {
         if (tokens.user.id != expected || tokens.access_token.isBlank() ||
             tokens.refresh_token.isBlank() || tokens.expires_in <= 0) fail(AuthIssue.Denied)
         // Preserve the rotated token if the subsequent profile request times out.
-        store.save(SavedSession(expected, tokens.refresh_token))
+        val instance = restoredInstance?.takeIf { it.isId() } ?: UUID.randomUUID().toString()
+        store.save(SavedSession(expected, tokens.refresh_token, instance))
         val bearer = "Bearer ${tokens.access_token}"
         val profile = request { api.me(bearer) }
         val role = verify(profile, expected)
@@ -180,7 +181,7 @@ internal class OnlineAuthRepository(
         if (current != null && (current.account != expected || current.role != role)) fail(AuthIssue.Denied)
         access = bearer
         expiresAt = now() + (tokens.expires_in.coerceAtMost(86400L) - 60L) * 1000
-        state.value = current ?: Session.Active(expected, role, UUID.randomUUID().toString())
+        state.value = current ?: Session.Active(expected, role, instance)
     }
 
     private suspend fun <T> authorized(call: suspend (String) -> Response<T>): T = serialized {

@@ -72,7 +72,7 @@ class DesignSystemTest {
 
     @Test
     fun capsuleItemsMatchThreeRoles() {
-        assertEquals(listOf(CapsuleItem.Home, CapsuleItem.Mind, CapsuleItem.SpaceTab), CalmaRole.Student.tabs)
+        assertEquals(listOf(CapsuleItem.Home, CapsuleItem.Mind, CapsuleItem.Explore, CapsuleItem.SpaceTab), CalmaRole.Student.tabs)
         assertEquals(listOf(CapsuleItem.Dashboard, CapsuleItem.Patients, CapsuleItem.Schedule), CalmaRole.Psychologist.tabs)
         assertEquals(listOf(CapsuleItem.AdminHome, CapsuleItem.Users, CapsuleItem.Manage), CalmaRole.Admin.tabs)
         assertEquals((1..5).toList(), Mood.entries.map { it.level })

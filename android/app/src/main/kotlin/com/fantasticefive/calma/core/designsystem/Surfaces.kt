@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.DpOffset
 
-enum class CardStyle { Primary, Secondary, Workspace, Hero }
+enum class CardStyle { Primary, Secondary, Workspace, Hero, Welcome }
 
 @Composable
 fun CalmaCard(
@@ -25,7 +25,8 @@ fun CalmaCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val shape = when (style) {
-        CardStyle.Hero -> Corners.hero
+        CardStyle.Hero -> Corners.chart
+        CardStyle.Welcome -> Corners.hero
         CardStyle.Workspace -> Corners.panel
         else -> Corners.small
     }
@@ -34,7 +35,7 @@ fun CalmaCard(
         CardStyle.Workspace -> Ocean.surface
         else -> Ocean.cardPrimary
     }
-    val elevated = style == CardStyle.Primary || style == CardStyle.Hero
+    val elevated = style == CardStyle.Primary || style == CardStyle.Hero || style == CardStyle.Welcome
     val shadow = if (elevated) Modifier.dropShadow(
         shape, Shadow(radius = Space.cardBlur, color = Ocean.shadow, offset = DpOffset(x = androidx.compose.ui.unit.Dp.Hairline, y = Space.xxs)),
     ) else Modifier
@@ -42,7 +43,7 @@ fun CalmaCard(
         modifier.fillMaxWidth().then(shadow), shape, color = fill,
         border = BorderStroke(Space.hairline, Ocean.cardBorder),
     ) {
-        Column(Modifier.padding(Space.md), verticalArrangement = Arrangement.spacedBy(Space.xs), content = content)
+        Column(Modifier.padding(horizontal = Space.md, vertical = if (style == CardStyle.Hero) Space.sm else Space.md), verticalArrangement = Arrangement.spacedBy(Space.xs), content = content)
     }
 }
 

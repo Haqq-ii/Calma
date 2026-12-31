@@ -2,13 +2,13 @@
 
 ## Menjalankan simulasi
 
-Buka root repository di Android Studio, sinkronkan Gradle, pilih **Calma** dan perangkat API 26 ke atas. Ikuti [panduan Android](../android/README.md) untuk SDK dan JDK. **Calma Showcase** tetap khusus galeri komponen. Integrasi autentikasi pada aplikasi utama adalah simulasi lokal di seluruh varian build, termasuk APK release tanpa tanda tangan. Jangan mendistribusikannya sebagai layanan produksi.
+Buka root repository di Android Studio, sinkronkan Gradle, pilih **Calma** dan perangkat API 26 ke atas. Ikuti [panduan Android](../android/README.md) untuk SDK dan JDK. **Calma Showcase** tetap khusus galeri komponen. Untuk panduan ini pilih `calma.mode=demo`. Mode dev dan test memakai Auth online. [Ringkasan 4B](reports/PHASE_04B_FINAL_REPORT.md) memuat konfigurasi per lingkungan. Jangan mendistribusikannya sebagai layanan produksi.
 
 Pada instalasi baru, tekan **Mulai**. Baca tiga slide atau gunakan **Lewati**. **Tentang Calma** pada splash membuka layar info versi dari Phase 1. Bantuan segera tersedia tanpa akun. Tidak ada email keluar, pengiriman hasil, token server atau data layanan kesehatan.
 
 | Email sintetis | Peran dari repository | Tab utama |
 | --- | --- | --- |
-| `mahasiswa@example.test` | Mahasiswa | Home, Mind, Space |
+| `mahasiswa@example.test` | Mahasiswa | Home, Mind, Explore, Space |
 | `psikolog@example.test` | Psikolog | Dashboard, Pasien, Jadwal |
 | `admin@example.test` | Administrator | Dashboard, Pengguna, Kelola |
 
@@ -44,9 +44,11 @@ Semua lokasi Kotlin relatif ke [com.fantasticefive.calma](../android/app/src/mai
 
 ### Acuan dan batas visual
 
-Rujukan [akses mahasiswa](https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5909), [privasi](https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5944), [Home](https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=182-5982), [psikolog](https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=52-2) dan [admin](https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=264-1637). M07 memakai bahasa mahasiswa, sedangkan P05 menampilkan daftar/verifikasi profesional. Keputusan Phase 3 menggunakan satu login tanpa pemilih peran dan hanya registrasi mahasiswa. Label demo, bantuan, tombol info dan penanda fitur belum aktif sengaja ditampilkan. Sumber desain serta Kit tetap utuh.
+[Indeks aktif 5.0-D](FIGMA_SCREEN_INDEX.md). Home 350:27352, Mind 350:29886, Explore 350:30357, Space 350:30308.
 
 ## Daftar rute
+
+Alias desain `student/explore` merujuk ke `student/education`. Tidak ada deep link baru. Status aktual per path ada dalam [registry](ANDROID_ROUTES.json).
 
 Kontrak [ANDROID_ROUTES.json](ANDROID_ROUTES.json) dan [USER_FLOW.mmd](../architecture/USER_FLOW.mmd) memuat tujuan yang berbeda dari status UI. Keterangan **Shell** berarti tab navigasi, **Contoh** berarti tujuan sementara tanpa operasi bisnis, **Terkunci** memerlukan data atau izin yang belum ada. Konfirmasi, 403, loading, empty, error dan offline tidak menambahkan rute. Tidak ada deep link eksternal. UUID tidak pernah diterjemahkan menjadi akses ke data lokal. URI foto tidak diteruskan melalui URL.
 
@@ -85,7 +87,7 @@ Kontrak [ANDROID_ROUTES.json](ANDROID_ROUTES.json) dan [USER_FLOW.mmd](../archit
 | `student/community` | Community | Contoh |
 | `student/community/post/{postId}` | CommunityPost | Terkunci |
 | `student/community/create` | CreatePost | Contoh |
-| `student/education` | Education | Contoh |
+| `student/education` | Education | Tab Explore, katalog belum tersedia |
 | `student/education/{contentId}` | EducationDetail | Terkunci |
 | `safety` | Safety | Akses |
 | `psych/dashboard` | PsychDashboard | Shell |
@@ -109,6 +111,22 @@ Kontrak [ANDROID_ROUTES.json](ANDROID_ROUTES.json) dan [USER_FLOW.mmd](../archit
 | `admin/reports/{reportId}` | AdminReportDetail | Terkunci |
 | `admin/audit` | AdminAudit | Contoh |
 | `admin/settings` | AdminSettings | Akun demo |
+
+### Rekonsiliasi 20 usulan PAIM
+
+[Audit 5.0](reports/PHASE_05_0_REPORT.md) memuat referensi tiap frame. Lima path sudah ada, satu alias mengarah ke tujuan yang tersedia dan 14 usulan belum menjadi rute. Hanya alias Explore yang disepakati. Skenario berikut tidak mendaftarkan deep link atau membuka akses.
+
+| Path usulan | Keputusan 5.0-D |
+|---|---|
+| `student/explore` | Alias desain untuk tab Education. |
+| `student/education/{contentId}`, `psych/recommendations/{caseId}`, `admin/reports` | Terdaftar dan dijaga. Tetap memerlukan konteks, peran atau izin moderator yang tepat. |
+| `consent`, `student/community` | Tujuan sudah ada. Persetujuan akun tersedia. Feed masih pratinjau. |
+| `student/privacy/preferences` | Belum tersedia. Usulan bagian dalam Privacy, tunggu kontrak pemrosesan. |
+| `student/care/conversations`, `student/care/chat/{conversationId}`, `student/care/status/{caseId}` | Tunda sampai otorisasi thread, penerima, periode dan mode layanan ditetapkan. Status tidak otomatis menjadi destination. |
+| `student/community/saved`, `student/community/mine`, `student/community/blocked` | Usulan tampilan milik pengguna. Tentukan filter atau layar sesudah kontrak identitas samaran dan blokir tersedia. |
+| `student/community/report/{postId}`, `admin/moderation/{contentId}` | Jangan terjemahkan ID tunggal menjadi izin atau jenis target. Tentukan post atau comment dan bedakan target dari reportId. |
+| `psych/conversations`, `psych/chat/{conversationId}` | Tunda sampai penugasan, kasus dan akses percakapan dapat diverifikasi backend. |
+| `admin/services`, `admin/services/{serviceId}`, `admin/content` | Menunggu kontrak pengelolaan, audit dan izin terpisah. Tidak di-alias ke admin/manage. |
 
 ## Menambahkan layar setelah persetujuan tim
 

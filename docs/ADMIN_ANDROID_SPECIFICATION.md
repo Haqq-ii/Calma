@@ -1,6 +1,9 @@
 # Administrator Android — v1.2
-Page Figma: https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=264-1586. 15 frame editable, belum aplikasi/prototipe terhubung. Existing desktop tetap untuk fase berikutnya. Masuk lewat login bersama, role berasal dari server; tidak ada pemilih hak akses. Dashboard, Pengguna, Kelola (floating capsule); Clinical Workspace, Plus Jakarta Sans. Halaman detail tombol kembali; gunakan sistem navigasi Android.
+Page Figma: https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=366-25093. Terdapat 28 frame/state. Lihat [indeks](FIGMA_SCREEN_INDEX.md). Shell Android tersedia, operasi administratif belum diterapkan. Existing desktop tetap untuk fase berikutnya. Masuk lewat login bersama, role berasal dari server; tidak ada pemilih hak akses. Dashboard, Pengguna, Kelola (floating capsule); Clinical Workspace, Plus Jakarta Sans. Halaman detail tombol kembali; gunakan sistem navigasi Android.
 ## Routes dan frame
+
+Kode frame pada tabel v1.2 merupakan rujukan historis. Utamakan indeks aktif untuk navigasi desain.
+
 | Route | Frame | Operasi / batasan |
 | --- | --- | --- |
 | admin/dashboard | [AM01 · Dashboard](https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=264-1637) | Ringkasan dari daftar berizin; angka total hanya jika server menyediakannya, jika tidak label jumlah dimuat. |

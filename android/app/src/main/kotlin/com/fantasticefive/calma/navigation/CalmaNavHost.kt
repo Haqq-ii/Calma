@@ -31,6 +31,18 @@ import com.fantasticefive.calma.feature.auth.ui.*
 fun CalmaNavHost(model: AuthViewModel) {
     val session by model.session.collectAsStateWithLifecycle()
     val state by model.ui.collectAsStateWithLifecycle()
+    val settings by model.settings.collectAsStateWithLifecycle()
+    val preferenceIssue by model.preferenceIssue.collectAsStateWithLifecycle()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(settings.problem, preferenceIssue) {
+        // Report storage failures even when the next screen is the public login.
+        if (settings.problem != null || preferenceIssue != null) {
+            android.widget.Toast.makeText(
+                context, "Pengaturan lokal bermasalah. Periksa kembali sebelum melanjutkan.",
+                android.widget.Toast.LENGTH_LONG,
+            ).show()
+        }
+    }
     var returning by rememberSaveable { mutableStateOf(false) }
     if (session == Session.Restoring) {
         var help by rememberSaveable { mutableStateOf(false) }
@@ -123,9 +135,16 @@ private fun NavGraphBuilder.authGraph(actions: Actions, pending: Boolean, return
                 ConsentScreen(actions.model, ui, actions::help)
             }
         } else {
-            composable<Route.Splash> { SplashScreen({ actions.open(Route.Onboarding) }, actions::help) }
+            composable<Route.Splash> {
+                val settings by actions.model.settings.collectAsStateWithLifecycle()
+                SplashScreen({
+                    actions.open(if (settings.onboardingComplete) Route.Login else Route.Onboarding)
+                }, actions::help, review = if (settings.onboardingComplete) {
+                    { actions.open(Route.Onboarding) }
+                } else null)
+            }
             composable<Route.Onboarding> {
-                OnboardingScreen({ actions.open(Route.Login) }, { actions.open(Route.Register) }, actions::help)
+                OnboardingScreen({ actions.open(Route.Login) }, { actions.open(Route.Register) }, actions::help, actions.model::onboardingCompleted)
             }
             form<Route.Login>(Form.Login, actions)
             form<Route.Register>(Form.Register, actions)
@@ -172,6 +191,7 @@ private fun NavGraphBuilder.studentGraph(actions: Actions) {
     navigation<StudentGraph>(startDestination = Route.Home) {
         page<Route.Home>(actions, "Home")
         page<Route.Mind>(actions, "Mind")
+        page<Route.Education>(actions, "Explore")
         page<Route.Space>(actions, "Space")
         page<Route.DailyCheckIn>(actions, "Daily Check-in")
         page<Route.Progress>(actions, "Perkembanganmu")
@@ -197,7 +217,6 @@ private fun NavGraphBuilder.studentGraph(actions: Actions) {
         page<Route.Community>(actions, "Komunitas")
         page<Route.CommunityPost>(actions, "Detail unggahan")
         page<Route.CreatePost>(actions, "Buat unggahan")
-        page<Route.Education>(actions, "Edukasi")
         page<Route.EducationDetail>(actions, "Detail edukasi")
     }
 }

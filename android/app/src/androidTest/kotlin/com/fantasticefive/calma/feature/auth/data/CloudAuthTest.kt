@@ -1,5 +1,6 @@
 package com.fantasticefive.calma.feature.auth.data
 
+import com.fantasticefive.calma.DevOperatorSuite
 import androidx.test.platform.app.InstrumentationRegistry
 import com.fantasticefive.calma.BuildConfig
 import com.fantasticefive.calma.createAuthRepository
@@ -12,6 +13,7 @@ import org.junit.Before
 import org.junit.Test
 
 /** Operator opt-in only. Do not pass account data as instrumentation arguments. */
+@DevOperatorSuite
 class CloudAuthTest {
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
     private val input get() = context.noBackupFilesDir.resolve("phase4b-qa.json")

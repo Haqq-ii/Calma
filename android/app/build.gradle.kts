@@ -1,6 +1,8 @@
 import java.util.Properties
 
 plugins {
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.room)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
@@ -29,7 +31,19 @@ android {
         buildConfigField("String", "CALMA_PUBLIC", "\"$publishable\"")
         minSdk = 26
         targetSdk = 37
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Select the suite before JUnit launches an Activity or evaluates assumptions.
+        val suite = when (mode) {
+            "demo" -> "DemoSuite"
+            "test" -> "TestProjectSuite"
+            "dev" -> "DevOperatorSuite"
+            else -> error("Unsupported instrumentation mode")
+        }
+        testInstrumentationRunnerArguments["annotation"] = "com.fantasticefive.calma.$suite"
+        testInstrumentationRunner = if (mode == "demo") {
+            "com.fantasticefive.calma.DemoRunner"
+        } else {
+            "androidx.test.runner.AndroidJUnitRunner"
+        }
         versionCode = 1
         versionName = "0.1.0"
     }
@@ -45,7 +59,14 @@ android {
     }
 }
 
+room {
+    schemaDirectory("$projectDir/schemas")
+}
+
 dependencies {
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.serialization)
     implementation(platform(libs.androidx.compose.bom))

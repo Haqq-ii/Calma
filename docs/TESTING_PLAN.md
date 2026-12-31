@@ -1,5 +1,26 @@
 # Testing & acceptance criteria
-Status: test plan, belum dieksekusi terhadap aplikasi. Golden mechanical fixtures terpisah di tests/golden_cases.json. Bukti test nanti berupa build log, screenshot/video dan hasil test, bukan checklist centang tanpa bukti.
+
+## Instrumentasi 5.1
+
+Jalankan dari root, satu emulator QA terisolasi. Jangan memakai perangkat anggota yang berisi data pengguna. Gradle connected dapat memasang dan melepas APK. Gunakan AVD read-only. Periksa XML per putaran sebelum run berikutnya menimpanya.
+
+| Mode | Filter AndroidJUnitRunner | Cakupan |
+|---|---|---|
+| demo | DemoSuite, DemoRunner | Komponen, showcase, info, guest, tiga role, pemulihan sesi dan recreate. Tanpa cloud. |
+| test | TestProjectSuite | OnlineAccessTest untuk proyek QA terpisah. Tidak dijalankan pada audit lokal. |
+| dev | DevOperatorSuite | CloudAuthTest khusus operator. Guard mode, paket, konfigurasi dan flag calmaSmoke tetap wajib. Jangan jalankan tanpa izin dan fixture yang sah. |
+
+```powershell
+.\gradlew.bat --console=plain --offline --max-workers=2 --no-configuration-cache "-Pcalma.mode=demo" :app:connectedDebugAndroidTest
+```
+
+Mode menentukan anotasi suite saat Gradle mengonfigurasi runner. Jangan mengganti filter untuk mencampur lingkungan. Pertahankan guard masing-masing test, termasuk ketika invoked tanpa Gradle. AndroidJUnitRunner standar tetap digunakan dev/test. Gunakan [panduan 4B](reports/PHASE_04B_FINAL_REPORT.md) sebagai referensi historis, tanpa mengaktifkan akun yang diblokir.
+
+DemoSessionRule berjalan sebelum ActivityScenario. Fixture terenkripsi terpisah menggunakan aplikasi khusus instrumentasi. Uji pemulihan Activity bukan bukti process death. Untuk uji restart khusus jalankan [prosedur 5.1](reports/PHASE_05_1_REPORT.md) dengan APK demo dan test APK dari build sama, pada satu AVD QA read-only. Jangan memakai argumen captureDemo pada perangkat anggota. Uji F-01–10 untuk tour, empat pilihan, SRQ, media, Community, moderasi, NARA dan aksesibilitas masih memerlukan implementasi dan QA manual.
+
+## Skenario produk
+
+Tabel di bawah memuat target pengujian. Lihat [hasil aktual 5.0-D](reports/PHASE_05_0D_REPORT.md) untuk batas cakupan. Fixture mekanis ada di tests/golden_cases.json.
 
 | ID | Skenario | Kriteria lulus | Prioritas |
 | --- | --- | --- | --- |

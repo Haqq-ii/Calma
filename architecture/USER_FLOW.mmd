@@ -1,10 +1,15 @@
 flowchart TD
- A[Mahasiswa login dan consent] --> B[Home / Mind / Space]
+ A[Login dan persetujuan akun] --> B[Home / Mind / Explore / Space]
+ A -.-> S
+ B --> EX[Explore - pratinjau edukasi]
+ B -.-> PREF[Empat pilihan opsional default mati - bukan grant]
  B --> C[SRQ-20 umum]
  B --> D[Ajukan konsultasi langsung]
  C --> E[Hasil skrining bukan diagnosis]
  E --> D
- D --> F[Psikolog review dan asesmen]
+ D --> V{Konteks berizin dan sah?}
+ V -->|Tidak| X[Konsultasi tanpa konteks] --> F[Psikolog review dan asesmen]
+ V -->|Ya| Y[Kandidat klarifikasi - rancangan] --> F
  F --> G[SPKK rekomendasi alat]
  G --> H{Psikolog setujui?}
  H -->|Ya| I[Assignment spesifik]

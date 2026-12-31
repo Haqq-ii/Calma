@@ -1,5 +1,5 @@
 # Database schema dan ERD
-Status: model starter PostgreSQL; belum diaplikasikan pada database nyata. Lihat database/schema.sql dan architecture/ERD.mmd.
+Status 5.0-D · database/schema.sql dan architecture/ERD.mmd adalah rancangan awal. Untuk struktur backend 4A gunakan [migrasi 001–007](../supabase/migrations/) dan [laporan historis](reports/PHASE_04A_FINAL_REPORT.md). Tidak ada perubahan atau inspeksi cloud pada 5.0-D. [Matriks data lokal](LOCAL_DATA_POLICY.md) tidak menambah tabel atau mengubah aturan akses.
 
 ## Entitas inti
 - profiles: id = auth.users.id, role student/psychologist/admin (moderation.review grant independen); role hanya backend.

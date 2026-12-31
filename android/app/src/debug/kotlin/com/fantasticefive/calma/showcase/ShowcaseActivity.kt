@@ -51,7 +51,7 @@ internal fun Showcase(initialRole: CalmaRole = CalmaRole.Student) {
                 tab = role.tabs.indexOf(it)
                 catalog = false
             }) { bottom ->
-                OceanBackground(role = role) {
+                OceanBackground(role = role, backdrop = Backdrop.forTab(role, selected)) {
                     key(role, tab, catalog) {
                         Column(
                             Modifier.align(Alignment.TopCenter).widthIn(max = Space.contentMax)
@@ -138,8 +138,8 @@ private fun StudentExample(notify: (String) -> Unit) {
     CalmaCard(style = CardStyle.Hero) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.xxs)) {
-                Text("Bagaimana perasaanmu hari ini?", style = MaterialTheme.typography.headlineSmall)
-                Text("Luangkan waktu sejenak untuk dirimu.", color = Ocean.muted)
+                Text("Bagaimana perasaanmu hari ini?", style = OceanType.heroTitle)
+                Text("Luangkan waktu sejenak untuk dirimu.", color = Ocean.muted, style = OceanType.heroBody)
             }
             Lumi(LumiExpression.Menyapa, Modifier.fillMaxWidth(.32f)) { notify("Halo, aku LUMI.") }
         }

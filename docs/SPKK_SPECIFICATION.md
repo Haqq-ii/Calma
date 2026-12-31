@@ -1,6 +1,10 @@
 # SPKK — Forward Chaining
 Status: spesifikasi aturan usulan PRD v1.6, bukan kebijakan klinis aktif. Sumber fakta hanya asesmen psikolog dan data berizin. Engine deterministic, terpisah dari LLM.
 
+## Rancangan PAIM 5.0-D
+
+Tahap klarifikasi dari pola berizin dibedakan dari rekomendasi berbasis fakta profesional. Keduanya menunggu validasi. Sembilan aturan staging pada handoff tidak mengganti registry lama. Jangan mengaktifkan aturan, menghitung diagnosis atau membuat assignment berdasarkan kandidat AI. Perlu gate safety, versi, sumber fakta, consent, tinjauan dan persetujuan psikolog yang sah.
+
 ## Mesin inferensi
 Input: case_id, version_set_id, fakta asesmen {domain, state, evidence}, hasil/informasi berizin. Working Memory menyimpan fakta present/absent/unknown, tidak menyamakan unknown dengan absent.
 1. Validasi role dan consent, cek safety dulu. Bila safety signal aktif, jalur eskalasi diutamakan, jangan selesaikan prosedur rutin sampai review SOP.

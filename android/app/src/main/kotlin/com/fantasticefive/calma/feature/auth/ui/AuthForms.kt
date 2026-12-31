@@ -64,20 +64,20 @@ internal fun AuthForm(
             Form.Register -> "Buat akun Calma untuk mahasiswa dewasa."
             Form.Login -> "Masuk dengan akun Calma."
             Form.Reset -> "Masukkan email akunmu."
-        })
+        }, style = MaterialTheme.typography.bodyMedium, color = Ocean.muted)
         Text(if (demoMode) "Mode demo · Hanya data simulasi @example.test" else "$modeLabel · Hanya data sintetis", style = MaterialTheme.typography.labelMedium)
         if (state.checkEmail && form == Form.Login) {
             CalmaFeedback("Periksa kotak masuk dan spam. Jika menerima tautan konfirmasi, buka tautan itu lalu masuk di sini.", FeedbackTone.Information)
         }
         if (register) CalmaTextField(name, { name = it; model.clearError() }, "Nama",
-            Modifier.testTag("name"), enabled = !state.busy, errorMessage = issue?.takeIf { it == AuthIssue.InvalidName }?.message)
+            Modifier.testTag("name"), enabled = !state.busy, accessField = true, errorMessage = issue?.takeIf { it == AuthIssue.InvalidName }?.message)
         CalmaTextField(email, { email = it; sent = false; model.clearError() }, "Email",
-            Modifier.testTag("email"), enabled = !state.busy,
+            Modifier.testTag("email"), enabled = !state.busy, accessField = true,
             errorMessage = issue?.takeIf { it == AuthIssue.InvalidEmail }?.message
                 ?: if (sent && DemoInput.emailError(email) != null) AuthIssue.InvalidEmail.message else null,
             options = KeyboardOptions(keyboardType = KeyboardType.Email))
         if (!reset) CalmaPasswordField(password, { password = it; model.clearError() },
-            Modifier.testTag("password"), enabled = !state.busy,
+            Modifier.testTag("password"), enabled = !state.busy, accessField = true,
             errorMessage = issue?.takeIf { it == AuthIssue.ShortPassword }?.message)
         if (register) Text("Minimal 8 karakter. Jangan gunakan sandi asli.", style = MaterialTheme.typography.bodySmall)
         if (demoMode && form == Form.Login) TextButton({ go(Form.Reset) }, enabled = !state.busy) { Text("Lupa kata sandi?") }

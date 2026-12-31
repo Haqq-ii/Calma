@@ -2,6 +2,8 @@
 
 Status planned; every checkbox pending until actual code/build/test. Source worksheet PAB EN and ID in sources/. Proposed package com.fantasticefive.calma.
 
+[Penelusuran bukti 5.0](reports/PHASE_05_0_REPORT.md) dan [hasil stabilisasi](reports/PHASE_05_0D_REPORT.md) melengkapi daftar rencana. Explore memakai Route.Education. Room dan DataStore masih belum diimplementasikan. Pertahankan semua kotak belum diterima sampai review worksheet.
+
 ## Coverage
 
 | # | Topic (English / Indonesia) | Planned class/file/function | Verified |

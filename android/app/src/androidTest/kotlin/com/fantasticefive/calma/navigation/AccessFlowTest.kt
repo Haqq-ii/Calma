@@ -1,22 +1,26 @@
 package com.fantasticefive.calma.navigation
 
+import com.fantasticefive.calma.DemoSuite
+import com.fantasticefive.calma.DemoSessionRule
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import com.fantasticefive.calma.MainActivity
 import com.fantasticefive.calma.R
 import org.junit.Rule
 import org.junit.Test
 import java.util.UUID
 
+@DemoSuite
 class AccessFlowTest {
     @org.junit.Before
     fun demoOnly() {
         org.junit.Assume.assumeTrue(com.fantasticefive.calma.BuildConfig.CALMA_MODE == "demo")
     }
 
-    @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+    @get:Rule(order = 0) val guest = DemoSessionRule()
+    @get:Rule(order = 1) val ui = createAndroidComposeRule<MainActivity>()
 
     private fun await(matcher: SemanticsMatcher) {
         ui.waitUntil(20_000) { ui.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
@@ -87,6 +91,9 @@ class AccessFlowTest {
         page("Ajukan konsultasi")
         ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         page("Mind")
+        tab("Explore")
+        page("Explore")
+        ui.onNodeWithText("Ruang Jeda", substring = true).assertExists()
         tab("Space")
         ui.activityRule.scenario.recreate()
         page("Space")
@@ -138,5 +145,24 @@ class AccessFlowTest {
         credentials("admin@example.test", UUID.randomUUID().toString())
         await(hasText("Email atau kata sandi demo belum cocok."))
         ui.onNodeWithTag("page").assertDoesNotExist()
+    }
+}
+
+@DemoSuite
+class RestoredSessionTest {
+    @get:Rule(order = 0) val active = DemoSessionRule(signedIn = true)
+    @get:Rule(order = 1) val ui = createAndroidComposeRule<MainActivity>()
+
+    @Test fun restoredSessionSkipsGuestControlsAcrossRecreation() {
+        val home = hasTestTag("page") and hasText("Home")
+        fun assertSession() {
+            ui.waitUntil(20_000) { ui.onAllNodes(home).fetchSemanticsNodes().size == 1 }
+            ui.onNode(home).assertIsDisplayed()
+            ui.onNodeWithText("Mulai").assertDoesNotExist()
+            ui.onNodeWithText("Tentang Calma").assertDoesNotExist()
+        }
+        assertSession()
+        ui.activityRule.scenario.recreate()
+        assertSession()
     }
 }

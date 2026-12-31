@@ -2,10 +2,10 @@
 
 Calma adalah aplikasi pendamping kesehatan mental mahasiswa yang menghubungkan monitoring harian, skrining terarah, konsultasi psikolog, dan tindak lanjut dalam satu pengalaman yang aman. Sistem Pendukung Keputusan Klinis (SPKK) berbasis Forward Chaining membantu psikolog memilih pemeriksaan setelah asesmen; keputusan klinis tetap berada pada profesional. LUMI adalah pendamping refleksi nonklinis.
 
-> Status proyek akademik Fantastice Five (PAIM & PAB) · Development Kit v1.2. Foundation Phase 3 menyediakan navigasi tiga peran dan simulasi autentikasi lokal. Backend dan validasi klinis belum tersedia. Demo menggunakan data sintetis.
+> Foundation 5.0-D · [Addendum PRD](docs/PRD_ADDENDUM_v1.8.1.md). Auth online dan empat operasi Edge tersedia dari Phase 4B. Navigasi tiga peran aktif, halaman bisnis masih pratinjau. Gunakan data sintetis. Aktivasi klinis tetap terkunci.
 
 ## Cakupan fitur yang direncanakan
-- **Mahasiswa:** Home (mood, diary, reminder), Mind (SRQ-20, konsultasi dan pemeriksaan yang ditugaskan), Space (LUMI, Community, edukasi, Calma Care).
+- **Mahasiswa** — Home (mood dan pintasan), Mind (pemeriksaan), Explore (edukasi), Space (LUMI, Community dan Care).
 - **Psikolog:** dashboard, pasien, jadwal, asesmen, rekomendasi yang dapat ditinjau, diagnosis profesional, Care Plan, dan Knowledge Base.
 - **Administrator:** Dashboard, Pengguna, Kelola (verifikasi, status akun, moderasi bila berizin, audit, pengaturan). Tidak memiliki akses klinis secara default.
 
@@ -45,6 +45,9 @@ Calma/
 Buka **root Calma** di Android Studio. Gradle memetakan `:app` langsung ke `android/app/`. Dokumentasi dan kode tetap tersedia dalam satu jendela. Lihat [panduan Android](android/README.md) untuk sinkronisasi, Run, pengujian, dan penanganan modul yang belum terdeteksi.
 
 ## Memulai
+
+Mode default dev. Pilih `calma.mode=demo` di local.properties untuk simulasi tanpa cloud. Lihat [panduan mode dan bukti historis](docs/reports/PHASE_04B_FINAL_REPORT.md) serta [pengujian terpisah](docs/TESTING_PLAN.md).
+
 1. Clone repository: `git clone https://github.com/Haqq-ii/Calma.git`
 2. Baca [panduan pengembangan](docs/DEVELOPMENT_HANDOFF.md) dan [arsitektur](docs/TECHNICAL_DESIGN.md).
 3. Validasi paket: `python -m pip install PyYAML`, lalu `python tests/validate_kit.py`.
@@ -54,7 +57,7 @@ Buka **root Calma** di Android Studio. Gradle memetakan `:app` langsung ke `andr
 - [Panduan login demo, persetujuan dan navigasi tiga peran](docs/NAVIGATION_AUTH_ANDROID.md) · Gunakan **Calma** untuk aplikasi utama.
 - [Panduan komponen Android](docs/DESIGN_SYSTEM_ANDROID.md) · Pilih **Calma Showcase** pada varian **debug** untuk menjelajahi Ocean Mist, LUMI dan contoh tiga peran.
 - [Figma Calma](https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma)
-- [Administrator Android](https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=264-1586)
+- [Administrator Android](https://www.figma.com/design/B4z7pMap2fTrkK1b0V19y1/Calma?node-id=366-25093)
 - [PRD implementasi](docs/PRD.md) · [PAB coverage](docs/PAB_IMPLEMENTATION_MAP.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [Kontribusi tim](docs/TEAM_WORKFLOW.md) · [Batasan dan gate](docs/DECISIONS_AND_GATES.md)
 
