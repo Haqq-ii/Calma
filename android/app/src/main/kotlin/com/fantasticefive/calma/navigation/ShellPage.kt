@@ -93,9 +93,33 @@ private fun Body(role: CalmaRole, route: Route, title: String, actions: Actions,
             } else {
                 CalmaIconButton("Kembali", actions::back) { Text("←", style = MaterialTheme.typography.headlineMedium) }
             }
+            if (route == Route.Home) {
+                val session by actions.model.session.collectAsStateWithLifecycle()
+                val name = com.fantasticefive.calma.feature.student.homeDisplayName(session, demoMode) {
+                    actions.model.foundation?.me()
+                }
+                val days = actions.studentJournal?.days?.collectAsStateWithLifecycle()?.value.orEmpty()
+                com.fantasticefive.calma.feature.student.StudentHome(demoMode, actions.studentJournal?.displayName ?: name, if (actions.studentJournal?.preferences?.adaptiveHome == false) emptyList() else days, { mood ->
+                    actions.initialMood = mood
+                    actions.open(Route.DailyCheckIn)
+                }) { target ->
+                    actions.initialMood = null
+                    actions.open(target, tab = target == Route.Education || target == Route.Mind)
+                }
+                TextButton(actions::help) { Text("Butuh bantuan segera? ›", color = Ocean.danger) }
+                return@Column
+            }
             Text(title, Modifier.testTag("page").semantics { heading() }, style = if (role == CalmaRole.Admin) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge)
             Text("$modeLabel · $roleName", style = MaterialTheme.typography.bodyMedium, color = Ocean.muted)
+            if (StudentContent(route, actions)) {
+                TextButton(actions::help) { Text("Bantuan segera", color = Ocean.danger) }
+                return@Column
+            }
             if (profile) {
+                if (route == Route.Profile) {
+                    StudentIdentity(actions)
+                    actions.studentJournal?.let { com.fantasticefive.calma.feature.student.DemoSettings(it) }
+                }
                 val settings by actions.model.settings.collectAsStateWithLifecycle()
                 CalmaCard {
                     Row(
@@ -114,21 +138,6 @@ private fun Body(role: CalmaRole, route: Route, title: String, actions: Actions,
                     ui.issue?.let { CalmaFeedback(it.message, FeedbackTone.Error) }
                     CalmaButton("Keluar", { confirm = true }, Modifier.fillMaxWidth(), loading = ui.busy)
                 }
-            }
-            if (route == Route.Home) {
-                CalmaCard(style = CardStyle.Hero) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
-                        Column(Modifier.weight(1f)) {
-                            Text("Bagaimana perasaanmu hari ini?", style = OceanType.heroTitle)
-                            Text("Luangkan waktu sejenak untuk dirimu.", style = OceanType.heroBody, color = Ocean.muted)
-                            TextButton({ actions.open(Route.DailyCheckIn) }, contentPadding = PaddingValues(Space.micro)) {
-                                Text("Mulai check-in ›", style = MaterialTheme.typography.labelMedium)
-                            }
-                        }
-                        Lumi(LumiExpression.Menyapa, Modifier.width(Space.heroLumi).aspectRatio(115f / 102f))
-                    }
-                }
-                MoodSelector(null, { actions.open(Route.DailyCheckIn) })
             }
             if (route == Route.Education) {
                 Text("Ruang Jeda · Katalog artikel, video dan audio belum tersedia.")
@@ -154,7 +163,6 @@ private fun Body(role: CalmaRole, route: Route, title: String, actions: Actions,
 }
 
 private fun links(route: Route): List<Pair<String, Route>> = when (route) {
-    Route.Home -> listOf("Perkembanganmu" to Route.Progress, "Diary pribadi" to Route.Diary, "Riwayat" to Route.History)
     Route.Progress -> listOf("Riwayat" to Route.History)
     Route.Diary -> listOf("Tulis diary" to Route.DiaryEdit())
     Route.Mind -> listOf("Konsultasi langsung" to Route.ConsultationRequest, "Penugasan" to Route.AssignmentList,

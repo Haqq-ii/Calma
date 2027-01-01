@@ -30,6 +30,8 @@ import com.fantasticefive.calma.feature.auth.ui.*
 @Composable
 fun CalmaNavHost(model: AuthViewModel) {
     val session by model.session.collectAsStateWithLifecycle()
+    val studentModel: com.fantasticefive.calma.feature.student.StudentSessionModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val journal = studentModel.journalFor(session, demoMode)
     val state by model.ui.collectAsStateWithLifecycle()
     val settings by model.settings.collectAsStateWithLifecycle()
     val preferenceIssue by model.preferenceIssue.collectAsStateWithLifecycle()
@@ -60,7 +62,7 @@ fun CalmaNavHost(model: AuthViewModel) {
     key((current as? Session.Active)?.instance ?: current) {
         val nav = rememberNavController()
         var denied by remember { mutableStateOf(false) }
-        val actions = remember(nav) { Actions(nav, model) { denied = true } }
+        val actions = remember(nav) { Actions(nav, model, journal) { denied = true } }
         val reduced = LocalReducedMotion.current
         val role = (current as? Session.Active)?.role
         val graph: Any = when (role) {
@@ -92,8 +94,11 @@ fun CalmaNavHost(model: AuthViewModel) {
 internal class Actions(
     val nav: NavHostController,
     val model: AuthViewModel,
+    val studentJournal: com.fantasticefive.calma.feature.student.StudentJournal?,
     private val denied: () -> Unit,
 ) {
+    var initialMood: Mood? = null
+
     fun back() {
         model.clearError()
         if (nav.previousBackStackEntry != null) nav.popBackStack()

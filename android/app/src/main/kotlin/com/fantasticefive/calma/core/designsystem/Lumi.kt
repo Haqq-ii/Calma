@@ -130,6 +130,7 @@ internal fun MoodIcon(mood: Mood, modifier: Modifier = Modifier) {
 fun MoodSelector(
     selected: Mood?, onSelect: (Mood) -> Unit,
     modifier: Modifier = Modifier, enabled: Boolean = true,
+    labelInset: androidx.compose.ui.unit.Dp = androidx.compose.ui.unit.Dp.Hairline,
 ) {
     val fontScale = LocalDensity.current.fontScale
     BoxWithConstraints(modifier.fillMaxWidth().selectableGroup()) {
@@ -157,7 +158,7 @@ fun MoodSelector(
                             ) {
                                 MoodIcon(mood)
                                 Text(
-                                    stringResource(mood.label), textAlign = TextAlign.Center,
+                                    stringResource(mood.label), modifier = Modifier.padding(horizontal = labelInset), textAlign = TextAlign.Center,
                                     style = if (active) MaterialTheme.typography.labelSmall else OceanType.mood,
                                     color = if (active && enabled) Ocean.ink else Ocean.muted,
                                 )
