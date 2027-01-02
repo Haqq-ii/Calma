@@ -69,3 +69,4 @@ Fantastice Five — pengembangan aplikasi informatika medis dan aplikasi bergera
 
 - **Rayhan Fadhlurrahman** — `24523223`
 - **Aditya Muhammad** — `24523107`
+- **Muhammad Farhan Haafidh Abror** — `24523115`
